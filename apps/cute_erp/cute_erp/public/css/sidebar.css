@@ -1,0 +1,130 @@
+[data-title="Cute ERP"] .section-item[data-id="ลูกค้าและงานขาย"]::before,
+[data-title="Cute ERP"] .section-item[data-id="บุคคล"]::before {
+  display: block;
+  padding: 12px 8px 6px;
+  color: var(--ink-gray-6);
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-title="Cute ERP"] .section-item[data-id="ลูกค้าและงานขาย"]::before { content: "ดำเนินธุรกิจ"; }
+[data-title="Cute ERP"] .section-item[data-id="บุคคล"]::before { content: "บุคคล"; }
+[data-title="Cute ERP"] .nested-container .active-sidebar,
+[data-title="Cute ERP"] .section-item:has(.nested-container .active-sidebar) > .standard-sidebar-item {
+  background: var(--blue-50, #ecf3ff);
+  color: var(--blue-700, #2a31d8);
+  border-radius: 8px;
+}
+/* TailAdmin navigation scale, applied to the Cute ERP shell only. */
+.body-sidebar:is([data-title="Cute ERP"], :has([data-title="Cute ERP"])) {
+  --menu-surface: #fff;
+  --menu-text: #344054;
+  --menu-muted: #667085;
+  --menu-hover: #f2f4f7;
+  --menu-border: #e4e7ec;
+  --menu-current-bg: #ecf3ff;
+  --menu-current-text: #465fff;
+  background: var(--menu-surface);
+  border-inline-end: 1px solid var(--menu-border);
+}
+[data-theme="dark"] .body-sidebar:is([data-title="Cute ERP"], :has([data-title="Cute ERP"])) {
+  --menu-surface: #101828;
+  --menu-text: #d0d5dd;
+  --menu-muted: #98a2b3;
+  --menu-hover: #1d2939;
+  --menu-border: #1d2939;
+  --menu-current-bg: #20294a;
+  --menu-current-text: #7592ff;
+}
+@media (min-width: 1200px) {
+  .body-sidebar-container.expanded:has([data-title="Cute ERP"]) {
+    --sidebar-width: 290px;
+  }
+}
+.body-sidebar-container.expanded:has([data-title="Cute ERP"]) .body-sidebar-top {
+  padding-inline: 20px;
+}
+.body-sidebar-container.expanded:has([data-title="Cute ERP"]) .sidebar-header {
+  margin: 16px 20px;
+}
+[data-title="Cute ERP"] .standard-sidebar-item {
+  margin-bottom: 4px;
+  border-radius: 8px;
+}
+[data-title="Cute ERP"] .standard-sidebar-item .item-anchor {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  gap: 12px;
+  color: var(--menu-text);
+}
+[data-title="Cute ERP"] .standard-sidebar-item .sidebar-item-label {
+  margin: 0;
+  padding: 0;
+  font: 500 14px/20px var(--font-stack);
+  letter-spacing: normal;
+}
+[data-title="Cute ERP"] .item-anchor .sidebar-item-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--menu-muted);
+}
+[data-title="Cute ERP"] .standard-sidebar-item:hover .item-anchor {
+  background-color: var(--menu-hover);
+}
+[data-title="Cute ERP"] :is(.standard-sidebar-item.active-sidebar, .section-item:has(.nested-container .active-sidebar) > .standard-sidebar-item),
+[data-title="Cute ERP"] :is(.standard-sidebar-item.active-sidebar, .section-item:has(.nested-container .active-sidebar) > .standard-sidebar-item) .item-anchor {
+  color: var(--menu-current-text);
+  background-color: var(--menu-current-bg);
+  box-shadow: none;
+}
+[data-title="Cute ERP"] .section-item:has(.active-sidebar) > .standard-sidebar-item .sidebar-item-icon svg {
+  color: var(--menu-current-text);
+}
+[data-title="Cute ERP"] .indent + .nested-container {
+  border: 0;
+  margin-inline-start: 36px;
+  margin-block-start: 8px;
+  padding: 0;
+}
+[data-title="Cute ERP"] .indent + .nested-container .standard-sidebar-item .item-anchor {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+[data-title="Cute ERP"] .item-anchor:focus-visible { outline: 2px solid var(--menu-current-text); outline-offset: -2px; }
+@media (min-width: 768px) {
+  .body-sidebar-container:not(.expanded) [data-title="Cute ERP"] .section-item::before { display: none; }
+}
+
+.cute-menu-toggle { display: none; }
+body:has([data-title="Cute ERP"]) .cute-menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: 12px;
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 8px;
+  color: var(--ink-gray-6);
+  background: var(--surface-base);
+}
+.cute-menu-toggle:focus-visible { outline: 2px solid #465fff; }
+@media (min-width: 768px) {
+  .body-sidebar-container.cute-compact:has([data-title="Cute ERP"]):not(:hover):not(:focus-within) {
+    --sidebar-width: 90px;
+    --sidebar-collapsed-width: 90px;
+  }
+  .body-sidebar-container.cute-compact:has([data-title="Cute ERP"]):not(:hover):not(:focus-within)
+  :is(.sidebar-item-label, .shell-header .title-container, .sidebar-item-control, .sidebar-item-suffix, .avatar-name-email) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .body-sidebar-container.cute-compact:has([data-title="Cute ERP"]):not(:hover):not(:focus-within)
+  :is(.nested-container, .shell-header .drop-icon) { display: none; }
+  .body-sidebar-container.cute-compact:not(:hover):not(:focus-within) [data-title="Cute ERP"] .section-item::before { display: none; }
+  .body-sidebar-container.cute-compact:not(:hover):not(:focus-within) [data-title="Cute ERP"] .item-anchor { justify-content: center; }
+  .body-sidebar-container:has([data-title="Cute ERP"]) .sidebar-collapse-arrow { visibility: hidden; }
+}

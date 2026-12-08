@@ -1,0 +1,58 @@
+{
+  "doctype": "Workspace",
+  "name": "CuteERP",
+  "label": "CuteERP",
+  "title": "CuteERP",
+  "module": "Cute ERP",
+  "app": "cute_erp",
+  "public": 1,
+  "is_hidden": 0,
+  "for_user": "",
+  "sequence_id": 1,
+  "icon": "shopping-cart",
+  "content": "[{\"id\": \"cute-heading\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">CuteERP</span>\", \"col\": 12}}, {\"id\": \"cute-link-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchasing and Receiving\", \"col\": 4}}, {\"id\": \"cute-link-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 4}}, {\"id\": \"cute-link-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Receipts\", \"col\": 4}}]",
+  "shortcuts": [
+    {
+      "type": "Page",
+      "link_to": "cute-procurement",
+      "label": "Purchasing and Receiving",
+      "color": "Blue"
+    },
+    {
+      "type": "DocType",
+      "link_to": "Purchase Order",
+      "label": "Purchase Orders",
+      "doc_view": "List",
+      "color": "Blue"
+    },
+    {
+      "type": "DocType",
+      "link_to": "Purchase Receipt",
+      "label": "Purchase Receipts",
+      "doc_view": "List",
+      "color": "Green"
+    }
+  ],
+  "roles": [
+    {
+      "role": "Purchase User"
+    },
+    {
+      "role": "Purchase Manager"
+    },
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ],
+  "links": [],
+  "charts": [],
+  "number_cards": [],
+  "quick_lists": [],
+  "custom_blocks": []
+}

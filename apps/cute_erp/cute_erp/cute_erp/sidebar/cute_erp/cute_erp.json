@@ -1,0 +1,460 @@
+{
+  "doctype": "Sidebar",
+  "name": "Cute ERP",
+  "title": "Cute ERP",
+  "module": "Cute ERP",
+  "app": "cute_erp",
+  "standard": 1,
+  "header_icon": "layout-dashboard",
+  "items": [
+    {
+      "type": "Link",
+      "label": "หน้าหลัก",
+      "link_type": "Workspace",
+      "link_to": "CuteERP",
+      "child": 0
+    },
+    {
+      "type": "Section Break",
+      "label": "ลูกค้าและงานขาย",
+      "icon": "shopping-cart",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ยอดขาย (ภาพรวม)",
+      "link_type": "Workspace",
+      "link_to": "Selling",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "งานขาย",
+      "link_type": "DocType",
+      "link_to": "Sales Order",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ทีมขาย",
+      "link_type": "DocType",
+      "link_to": "Sales Person",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ลูกค้า",
+      "link_type": "DocType",
+      "link_to": "Customer",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "POS",
+      "link_type": "DocType",
+      "link_to": "POS Invoice",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "CRM",
+      "link_type": "Workspace",
+      "link_to": "CRM",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รายการราคา",
+      "link_type": "DocType",
+      "link_to": "Price List",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ค่าคอมมิชชัน",
+      "link_type": "DocType",
+      "link_to": "Sales Partner",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "จัดซื้อ",
+      "icon": "truck",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 0
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวม",
+      "link_type": "Page",
+      "link_to": "cute-procurement",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "งานซื้อ",
+      "link_type": "Page",
+      "link_to": "cute-material-requests",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ผู้ขาย",
+      "link_type": "Page",
+      "link_to": "cute-suppliers",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รายงาน",
+      "link_type": "Page",
+      "link_to": "cute-purchase-reports",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "จัดหาและขอราคา",
+      "link_type": "Page",
+      "link_to": "cute-sourcing",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รายการราคา",
+      "link_type": "Page",
+      "link_to": "cute-buying-prices",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "สินค้าและคลังสินค้า",
+      "icon": "package",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวม",
+      "link_type": "Workspace",
+      "link_to": "Stock",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "สต็อก",
+      "link_type": "Report",
+      "link_to": "Stock Balance",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รับคืนและคุณภาพ",
+      "link_type": "DocType",
+      "link_to": "Quality Inspection",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ตรวจนับและปรับสต็อก",
+      "link_type": "DocType",
+      "link_to": "Stock Reconciliation",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "คลังสินค้า",
+      "link_type": "DocType",
+      "link_to": "Warehouse",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ใบจัดส่งสินค้า",
+      "link_type": "DocType",
+      "link_to": "Delivery Note",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "สินค้าที่ส่งให้ลูกค้า",
+      "link_type": "DocType",
+      "link_to": "Shipment",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "จัดการคุณภาพ",
+      "link_type": "Workspace",
+      "link_to": "Quality",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "จัดรถส่งของ",
+      "link_type": "DocType",
+      "link_to": "Delivery Trip",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "การผลิต",
+      "icon": "factory",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวมการผลิต",
+      "link_type": "Workspace",
+      "link_to": "Manufacturing",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "วางแผน",
+      "link_type": "DocType",
+      "link_to": "Production Plan",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "การผลิต",
+      "link_type": "DocType",
+      "link_to": "Work Order",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ข้อมูลหลัก",
+      "link_type": "DocType",
+      "link_to": "BOM",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "แผนการผลิตรวม",
+      "link_type": "DocType",
+      "link_to": "Master Production Schedule",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "พยากรณ์ยอดขาย",
+      "link_type": "DocType",
+      "link_to": "Sales Forecast",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "แผนผังการผลิต / ใบงาน",
+      "link_type": "DocType",
+      "link_to": "Job Card",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "เวลาหยุดเครื่อง",
+      "link_type": "DocType",
+      "link_to": "Downtime Entry",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "สร้าง BOM",
+      "link_type": "DocType",
+      "link_to": "BOM Creator",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "โครงการและต้นทุน",
+      "icon": "briefcase",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวมโครงการ",
+      "link_type": "Workspace",
+      "link_to": "Projects",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "โครงการ",
+      "link_type": "DocType",
+      "link_to": "Project",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "งาน",
+      "link_type": "DocType",
+      "link_to": "Task",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ต้นทุนโครงการ",
+      "link_type": "Report",
+      "link_to": "Project Summary",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "บริการลูกค้าของบริษัท",
+      "icon": "headphones",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวมบริการลูกค้า",
+      "link_type": "Workspace",
+      "link_to": "Support",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "คำร้องบริการ",
+      "link_type": "DocType",
+      "link_to": "Issue",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ข้อตกลงระดับบริการ",
+      "link_type": "DocType",
+      "link_to": "Service Level Agreement",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "การเงินและบัญชี",
+      "icon": "wallet",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวม",
+      "link_type": "Workspace",
+      "link_to": "Accounting",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รับ-จ่ายเงิน",
+      "link_type": "DocType",
+      "link_to": "Payment Entry",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ผ่อนชำระ",
+      "link_type": "DocType",
+      "link_to": "Payment Terms Template",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "บัญชี",
+      "link_type": "DocType",
+      "link_to": "Journal Entry",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาษี",
+      "link_type": "DocType",
+      "link_to": "Tax Withholding Category",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "กระทบยอดธนาคาร",
+      "link_type": "DocType",
+      "link_to": "Bank Reconciliation Tool",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "พร้อมปิดงวดบัญชี",
+      "link_type": "DocType",
+      "link_to": "Period Closing Voucher",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ธนาคาร",
+      "link_type": "DocType",
+      "link_to": "Bank",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ภาพรวมทรัพย์สิน",
+      "link_type": "Workspace",
+      "link_to": "Assets",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ซ่อมบำรุงทรัพย์สิน",
+      "link_type": "DocType",
+      "link_to": "Asset Maintenance",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "รายงาน & วิเคราะห์",
+      "link_type": "Workspace",
+      "link_to": "Financial Reports",
+      "child": 0
+    },
+    {
+      "type": "Section Break",
+      "label": "บุคคล",
+      "icon": "users",
+      "collapsible": 1,
+      "indent": 1,
+      "keep_closed": 1
+    },
+    {
+      "type": "Link",
+      "label": "พนักงาน",
+      "link_type": "DocType",
+      "link_to": "Employee",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "โครงสร้างองค์กร",
+      "link_type": "DocType",
+      "link_to": "Department",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "ตำแหน่งงาน",
+      "link_type": "DocType",
+      "link_to": "Designation",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "กลุ่มพนักงาน",
+      "link_type": "DocType",
+      "link_to": "Employee Group",
+      "child": 1
+    }
+  ]
+}

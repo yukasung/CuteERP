@@ -10,7 +10,6 @@ body.cute-login-page {
     --outline-gray-2: #d0d5dd;
     background: #fff;
     color: #344054;
-    font-family: Inter, "Noto Sans Thai", system-ui, -apple-system, sans-serif;
 }
 .cute-login-page .page-content-wrapper { padding: 0; min-height: 100svh; }
 .cute-login-page main { padding: 0; }

@@ -47,3 +47,105 @@ Login with {0},เข้าสู่ระบบด้วย {0}
 Verification,ยืนยันตัวตน
 Verification Code,รหัสยืนยัน
 Verify,ยืนยัน
+Purchasing and Receiving,ภาพรวมจัดซื้อ
+PURCHASING,งานจัดซื้อ
+Keep every delivery on track.,ติดตามทุกคำสั่งซื้อ รับสินค้าได้ตรงเวลา
+"Your purchase orders and incoming goods, in one place.",รวมงานจัดซื้อและสินค้ารอรับไว้ในที่เดียว
+Create purchase order,สร้าง Purchase Order
+Create purchase receipt,สร้างใบรับซื้อ
+Filter purchasing data,กรองข้อมูลจัดซื้อ
+Company,บริษัท
+Supplier,ผู้จัดจำหน่าย
+From document date,วันที่เอกสาร ตั้งแต่
+To document date,วันที่เอกสาร ถึง
+"Summary cards follow the company, supplier and document-date filters.",ยอดสรุปแสดงตามบริษัท ผู้จัดจำหน่าย และช่วงวันที่เอกสารที่เลือก
+Clear optional filters,ล้างตัวกรองเพิ่มเติม
+Purchasing summary,สรุปงานจัดซื้อ
+Draft purchase orders,คำสั่งซื้อร่าง
+Awaiting receipt,รอรับสินค้า
+Overdue receipts,เกินกำหนดรับสินค้า
+Draft purchase receipts,ใบรับซื้อร่าง
+Purchasing documents,เอกสารจัดซื้อ
+Your work queue,รายการงานของคุณ
+Open an existing document to continue in ERPNext.,เลือกเอกสารเพื่อดำเนินการต่อใน ERPNext
+Document type,ประเภทเอกสาร
+Purchase Orders,คำสั่งซื้อ
+Purchase Receipts,ใบรับซื้อ
+Search document number or supplier,ค้นหาเลขที่เอกสารหรือผู้จัดจำหน่าย
+Show,แสดง
+All documents,เอกสารทั้งหมด
+Overdue means at least one outstanding item is past its required date. Direct supplier deliveries and returns are excluded.,เกินกำหนดเมื่อมีสินค้าอย่างน้อยหนึ่งรายการที่ยังรับไม่ครบและเลยกำหนดรับ โดยไม่รวมรายการส่งตรงจากผู้ขายและเอกสารคืนสินค้า
+No permission,ไม่มีสิทธิ์
+Loading purchasing data…,กำลังโหลดข้อมูลจัดซื้อ…
+Select a company to view purchasing data.,เลือกบริษัทเพื่อดูข้อมูลจัดซื้อ
+You do not have permission to view these documents.,คุณไม่มีสิทธิ์ดูเอกสารประเภทนี้
+You do not have permission to view this purchasing data.,คุณไม่มีสิทธิ์ดูข้อมูลจัดซื้อนี้
+Unable to load purchasing data. Check your filters and try again.,ไม่สามารถโหลดข้อมูลจัดซื้อได้ กรุณาตรวจสอบตัวกรองแล้วลองอีกครั้ง
+Updated just now,อัปเดตเมื่อสักครู่
+No documents match your filters.,ไม่พบเอกสารตามตัวกรองที่เลือก
+Showing {0}–{1} of {2},แสดง {0}–{1} จาก {2} รายการ
+Document date,วันที่เอกสาร
+Required by,กำหนดรับ
+Received,รับแล้ว
+Total,ยอดรวม
+Try again,ลองอีกครั้ง
+Refresh,รีเฟรช
+Previous,ก่อนหน้า
+Next,ถัดไป
+Purchase Order,คำสั่งซื้อ
+Purchase Receipt,ใบรับซื้อ
+Posting Date,วันที่รับสินค้า
+Status,สถานะ
+Draft,ร่าง
+On Hold,พักคำสั่งซื้อ
+To Receive,รอรับสินค้า
+To Receive and Bill,รอรับสินค้าและใบแจ้งหนี้
+To Pay,รอชำระเงิน
+To Bill,รอใบแจ้งหนี้
+Completed,เสร็จสมบูรณ์
+Cancelled,ยกเลิก
+Closed,ปิด
+Delivered,ส่งแล้ว
+Partly Billed,รับใบแจ้งหนี้บางส่วน
+Invalid procurement view.,มุมมองจัดซื้อไม่ถูกต้อง
+Invalid filter value.,ค่าตัวกรองไม่ถูกต้อง
+Use dates in YYYY-MM-DD format.,กรุณาใช้วันที่รูปแบบ YYYY-MM-DD
+From date must not be after to date.,วันที่เริ่มต้นต้องไม่อยู่หลังวันที่สิ้นสุด
+Invalid page number or page size.,หมายเลขหน้าหรือจำนวนรายการต่อหน้าไม่ถูกต้อง
+Please sign in to view purchasing data.,กรุณาเข้าสู่ระบบเพื่อดูข้อมูลจัดซื้อ
+You do not have permission to view purchasing data.,คุณไม่มีสิทธิ์ดูข้อมูลจัดซื้อ
+You do not have access to this company.,คุณไม่มีสิทธิ์เข้าถึงบริษัทนี้
+Purchase overview,ภาพรวมจัดซื้อ
+Track purchase orders and incoming goods that need your attention.,ติดตามคำสั่งซื้อ เจ้าหนี้ ผู้ขาย และงานรับสินค้าที่ต้องดำเนินการต่อ
+Overview,ภาพรวม
+Receiving goods,รับสินค้าเข้า
+Purchasing navigation,เมนูงานจัดซื้อ
+Reporting period,ช่วงข้อมูล
+Choose date range,เลือกช่วงข้อมูล
+All dates,ทุกช่วงเวลา
+30 days,30 วัน
+90 days,90 วัน
+6 months,6 เดือน
+12 months,12 เดือน
+Custom,กำหนดเอง
+Submitted receipts,รับสินค้าแล้ว
+View documents,เปิดดูรายการ
+Purchase order status,สถานะคำสั่งซื้อ
+Purchase orders grouped by their current status.,จำนวน PO แยกตามสถานะปัจจุบัน
+View orders,ดูคำสั่งซื้อ
+Needs your attention,สิ่งที่ต้องติดตาม
+Outstanding work that may delay receiving goods.,รายการที่อาจทำให้การรับสินค้าหรือการจ่ายเงินล่าช้า
+Recent purchasing activity,กิจกรรมจัดซื้อล่าสุด
+Recently updated purchase orders and receiving documents.,คำสั่งซื้อ ใบแจ้งหนี้ และการรับสินค้าที่เกิดขึ้นล่าสุด
+Open purchase documents,เปิดรายการจัดซื้อ
+Open native list,เปิดรายการมาตรฐาน
+No purchase orders yet,ยังไม่มีคำสั่งซื้อ
+No recent purchasing activity,ยังไม่มีกิจกรรมจัดซื้อ
+Unknown,ไม่ระบุ
+"Create, track and manage purchase orders from suppliers.",สร้าง ติดตาม และจัดการคำสั่งซื้อจากผู้ขาย
+Review incoming goods and continue receiving in ERPNext.,ตรวจสอบสินค้าที่รอรับและดำเนินการรับสินค้าใน ERPNext
+Submitted PO value,มูลค่า PO ที่ส่งแล้ว
+Purchase invoices,ใบแจ้งหนี้ซื้อ
+Outstanding payables,เจ้าหนี้ค้างชำระ
+Vendors,ผู้ขาย
+Goods received,รับสินค้าแล้ว

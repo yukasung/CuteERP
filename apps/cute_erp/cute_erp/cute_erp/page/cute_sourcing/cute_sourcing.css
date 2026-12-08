@@ -1,0 +1,26 @@
+@import url("/assets/cute_erp/css/procurement.css?v=2");
+.cp-sourcing .source-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 16px;
+}
+.cp-sourcing .source-metrics article {
+  padding: 20px;
+}
+.cp-sourcing .source-metrics strong {
+  display: block;
+  font-size: 26px;
+  margin: 6px 0;
+}
+.cp-sourcing .cp-tabs {
+  overflow-x: auto;
+}
+.cp-sourcing .cp-tabs button {
+  white-space: nowrap;
+}
+.cp-sourcing .source-comparison {
+  padding: 20px;
+}
+.cp-sourcing [hidden] {
+  display: none !important;
+}

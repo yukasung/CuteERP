@@ -1,0 +1,15 @@
+@import url("/assets/cute_erp/css/procurement.css?v=2");
+.cp-buying-prices .cp-list-heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cp-buying-prices td small {
+  display: block;
+  color: var(--cp-muted);
+}
+.cp-buying-prices .cp-actions {
+  flex-wrap: wrap;
+}
+.cp-buying-prices [hidden] {
+  display: none !important;
+}

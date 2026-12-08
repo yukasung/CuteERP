@@ -1,0 +1,26 @@
+{
+  "doctype": "Page",
+  "name": "cute-buying-prices",
+  "page_name": "cute-buying-prices",
+  "title": "รายการราคาซื้อ",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Purchase User"
+    },
+    {
+      "role": "Purchase Manager"
+    },
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}
