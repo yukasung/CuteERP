@@ -1,0 +1,21 @@
+@import url("/assets/cute_erp/css/procurement.css?v=3");
+.cp-returns .return-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px;
+}
+.cp-returns .return-stats article {
+  padding: 20px;
+}
+.cp-returns .return-stats strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+}
+.cp-returns .cp-list-heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cp-returns [hidden] {
+  display: none !important;
+}

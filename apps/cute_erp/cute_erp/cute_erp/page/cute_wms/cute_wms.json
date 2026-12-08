@@ -1,0 +1,23 @@
+{
+  "doctype": "Page",
+  "name": "cute-wms",
+  "page_name": "cute-wms",
+  "title": "WMS",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "Item Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

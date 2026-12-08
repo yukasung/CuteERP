@@ -1,0 +1,78 @@
+@import url("/assets/cute_erp/css/procurement.css?v=3");
+.cp-items .cp-filters {
+  margin-top: 14px;
+  align-items: end;
+}
+.cp-items .cp-actions {
+  flex-wrap: wrap;
+}
+.cp-items .ii-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.cp-items th button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.cp-items [hidden] {
+  display: none !important;
+}
+.cute-item-quick-entry .modal-content {
+  border: 1px solid #d0d5dd;
+  border-radius: 16px;
+  font-family: Helvetica, Arial, sans-serif;
+}
+.cute-item-quick-entry input.form-control,
+.cute-item-quick-entry select.form-control {
+  min-height: 44px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background-color: var(--card-bg, white);
+}
+.cute-item-quick-entry .form-control:focus {
+  border-color: #9cb9ff;
+  box-shadow: 0 0 0 3px rgb(70 95 255 / 20%);
+}
+@media (max-width: 639px) {
+  .cp-items [data-results] table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .cp-items [data-results] thead {
+    display: block;
+    overflow-x: auto;
+  }
+  .cp-items [data-results] tbody {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+  }
+  .cp-items [data-results] tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    border: 1px solid var(--cp-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .cp-items [data-results] tbody td {
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 0;
+  }
+  .cp-items [data-results] td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    color: var(--cp-muted);
+  }
+  .cp-items [data-results] td[colspan] {
+    grid-column: 1/-1;
+  }
+}

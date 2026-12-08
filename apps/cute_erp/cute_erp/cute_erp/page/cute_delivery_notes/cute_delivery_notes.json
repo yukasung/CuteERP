@@ -1,0 +1,23 @@
+{
+  "doctype": "Page",
+  "name": "cute-delivery-notes",
+  "page_name": "cute-delivery-notes",
+  "title": "ใบส่งของ",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "Item Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

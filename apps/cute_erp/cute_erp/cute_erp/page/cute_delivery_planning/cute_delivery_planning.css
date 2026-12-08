@@ -1,0 +1,31 @@
+@import url("/assets/cute_erp/css/procurement.css?v=3");
+.cp-plan .plan-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 16px;
+}
+.cp-plan article {
+  padding: 20px;
+}
+.cp-plan article strong {
+  display: block;
+  font-size: 24px;
+}
+.cp-plan input[type="date"] {
+  height: 44px;
+  display: block;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg, #fff);
+}
+.cp-plan .plan-stop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.cp-plan .cp-filter-card h3 {
+  margin-bottom: 12px;
+}

@@ -1,0 +1,23 @@
+{
+  "doctype": "Page",
+  "name": "cute-delivery-planning",
+  "page_name": "cute-delivery-planning",
+  "title": "จัดรถส่งของ",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "Item Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}
