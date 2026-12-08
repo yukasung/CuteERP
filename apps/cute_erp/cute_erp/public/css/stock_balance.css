@@ -1,0 +1,63 @@
+/* Frappe updates data-route on both direct loads and Desk navigation. */
+body[data-route$="query-report/Stock Balance" i] .page-container {
+  --sb-surface: var(--card-bg, #fff);
+  --sb-border: var(--border-color, #d0d5dd);
+  --sb-radius: 14px;
+}
+body[data-route$="query-report/Stock Balance" i] .layout-main-section {
+  padding: clamp(12px, 2vw, 28px);
+  background-color: var(--subtle-fg, #f9fafb);
+  border: 0;
+}
+body[data-route$="query-report/Stock Balance" i] .page-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-surface);
+}
+body[data-route$="query-report/Stock Balance" i] .page-form .form-group {
+  margin: 0;
+  padding: 0;
+}
+body[data-route$="query-report/Stock Balance" i] .page-form .form-control {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--sb-border);
+  border-radius: 8px;
+  background-color: var(--sb-surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+  font: 400 14px Helvetica, Arial, sans-serif;
+}
+body[data-route$="query-report/Stock Balance" i] .page-form .form-control:focus-visible {
+  outline: 3px solid rgb(70 95 255 / 20%);
+  border-color: #9cb9ff;
+}
+body[data-route$="query-report/Stock Balance" i] .page-form [data-fieldtype="Date"] input {
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='1.7'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+body[data-route$="query-report/Stock Balance" i] :is(.report-wrapper:not(:empty), .report-summary, .layout-main-section > .flex.justify-center) {
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+}
+body[data-route$="query-report/Stock Balance" i] .report-wrapper .datatable {
+  --dt-header-cell-bg: var(--subtle-fg, #f9fafb);
+  --dt-border-color: var(--sb-border);
+  border-radius: var(--sb-radius);
+}
+body[data-route$="query-report/Stock Balance" i] .dt-cell--header .dt-cell__content {
+  font-weight: 600;
+}
+@media (max-width: 639px) {
+  body[data-route$="query-report/Stock Balance" i] .page-form .form-group {
+    width: 100%;
+    max-width: none;
+  }
+}

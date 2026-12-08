@@ -1,0 +1,39 @@
+@import url("/assets/cute_erp/css/procurement.css?v=3");
+.cp-deliveries .dn-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+}
+.cp-deliveries .dn-stats article {
+  padding: 20px;
+}
+.cp-deliveries .dn-stats strong {
+  display: block;
+  font-size: 24px;
+  margin: 6px 0;
+}
+.cp-deliveries .cp-filters {
+  margin-top: 16px;
+}
+.cp-deliveries .cp-filters input[type="date"] {
+  width: 100%;
+  height: 44px;
+  display: block;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg, #fff);
+}
+.cp-deliveries
+  input[type="date"]:not(:focus):not(.has-date)::-webkit-datetime-edit {
+  opacity: 0;
+}
+.cp-deliveries th button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.cp-deliveries [hidden] {
+  display: none !important;
+}

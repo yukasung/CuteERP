@@ -1,4 +1,4 @@
-@import url("/assets/cute_erp/css/procurement.css?v=2");
+@import url("/assets/cute_erp/css/procurement.css?v=3");
 .cp-reports .report-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));

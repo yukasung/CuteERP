@@ -6,8 +6,8 @@ app_email = ""
 app_license = "MIT"
 required_apps = ["erpnext"]
 
-app_include_css = ["/assets/cute_erp/css/typography.css", "/assets/cute_erp/css/sidebar.css?v=5"]
-app_include_js = ["/assets/cute_erp/js/sidebar.js?v=4"]
+app_include_css = ["/assets/cute_erp/css/typography.css", "/assets/cute_erp/css/sidebar.css?v=5", "/assets/cute_erp/css/stock_balance.css"]
+app_include_js = ["/assets/cute_erp/js/sidebar.js?v=4", "/assets/cute_erp/js/inventory_items_route.js"]
 web_include_css = ["/assets/cute_erp/css/typography.css"]
 
 app_home = "/desk/cuteerp"

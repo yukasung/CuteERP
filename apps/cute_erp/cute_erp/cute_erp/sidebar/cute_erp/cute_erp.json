@@ -139,64 +139,43 @@
     {
       "type": "Link",
       "label": "ภาพรวม",
-      "link_type": "Workspace",
-      "link_to": "Stock",
+      "link_type": "Page",
+      "link_to": "cute-inventory",
       "child": 1
     },
     {
       "type": "Link",
       "label": "สต็อก",
-      "link_type": "Report",
-      "link_to": "Stock Balance",
+      "link_type": "Page",
+      "link_to": "cute-inventory-items",
       "child": 1
     },
     {
       "type": "Link",
       "label": "รับคืนและคุณภาพ",
-      "link_type": "DocType",
-      "link_to": "Quality Inspection",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ตรวจนับและปรับสต็อก",
-      "link_type": "DocType",
-      "link_to": "Stock Reconciliation",
+      "link_type": "Page",
+      "link_to": "cute-inventory-returns",
       "child": 1
     },
     {
       "type": "Link",
       "label": "คลังสินค้า",
-      "link_type": "DocType",
-      "link_to": "Warehouse",
+      "link_type": "Page",
+      "link_to": "cute-wms",
       "child": 1
     },
     {
       "type": "Link",
       "label": "ใบจัดส่งสินค้า",
-      "link_type": "DocType",
-      "link_to": "Delivery Note",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "สินค้าที่ส่งให้ลูกค้า",
-      "link_type": "DocType",
-      "link_to": "Shipment",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "จัดการคุณภาพ",
-      "link_type": "Workspace",
-      "link_to": "Quality",
+      "link_type": "Page",
+      "link_to": "cute-delivery-notes",
       "child": 1
     },
     {
       "type": "Link",
       "label": "จัดรถส่งของ",
-      "link_type": "DocType",
-      "link_to": "Delivery Trip",
+      "link_type": "Page",
+      "link_to": "cute-delivery-planning",
       "child": 1
     },
     {
