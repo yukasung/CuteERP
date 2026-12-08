@@ -14,19 +14,6 @@
   color: var(--blue-700, #2a31d8);
   border-radius: 8px;
 }
-[data-title="Cute ERP"] .cute-overflow {
-  width: 100%;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink-gray-6);
-  padding: 6px 12px;
-  text-align: start;
-  font-size: 12px;
-}
-[data-title="Cute ERP"] .cute-overflow:focus-visible { outline: 2px solid #465fff; }
-[data-title="Cute ERP"] .cute-overflow-hidden:not(:has(.active-sidebar)):not(.active-sidebar) { display: none; }
-
 /* TailAdmin navigation scale, applied to the Cute ERP shell only. */
 .body-sidebar:is([data-title="Cute ERP"], :has([data-title="Cute ERP"])) {
   --menu-surface: #fff;
@@ -99,12 +86,10 @@
   margin-block-start: 8px;
   padding: 0;
 }
-[data-title="Cute ERP"] .indent + .nested-container .standard-sidebar-item .item-anchor,
-[data-title="Cute ERP"] .cute-overflow {
+[data-title="Cute ERP"] .indent + .nested-container .standard-sidebar-item .item-anchor {
   padding: 10px 12px;
   font-size: 14px;
 }
-[data-title="Cute ERP"] .cute-overflow:hover { background: var(--menu-hover); }
 [data-title="Cute ERP"] .item-anchor:focus-visible { outline: 2px solid var(--menu-current-text); outline-offset: -2px; }
 @media (min-width: 768px) {
   .body-sidebar-container:not(.expanded) [data-title="Cute ERP"] .section-item::before { display: none; }

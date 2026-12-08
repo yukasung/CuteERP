@@ -1,0 +1,40 @@
+@import url("/assets/cute_erp/css/procurement.css?v=2");
+.cp-suppliers summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.cp-suppliers .cp-filters {
+  margin-top: 16px;
+}
+.cp-suppliers .cp-filters :is(select, input) {
+  width: 100%;
+  display: block;
+  height: 44px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  color: inherit;
+  background: var(--card-bg, #fff);
+}
+.cp-suppliers .cp-filters :is(input, select):focus-visible {
+  outline: 3px solid #465fff33;
+  border-color: #9cb9ff;
+}
+.cp-suppliers th button,
+.cp-suppliers td button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.cp-suppliers .cp-filter-foot,
+.cp-suppliers .supplier-hint {
+  color: var(--cp-muted);
+  font-size: 13px;
+}
+.cp-suppliers .supplier-hint {
+  margin: 0 24px 16px;
+}
+.cp-suppliers [hidden] {
+  display: none !important;
+}

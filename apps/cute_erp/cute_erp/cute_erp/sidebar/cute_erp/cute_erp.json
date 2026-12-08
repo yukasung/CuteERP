@@ -96,38 +96,37 @@
     {
       "type": "Link",
       "label": "งานซื้อ",
-      "link_type": "DocType",
-      "link_to": "Purchase Order",
+      "link_type": "Page",
+      "link_to": "cute-material-requests",
       "child": 1
     },
     {
       "type": "Link",
       "label": "ผู้ขาย",
-      "link_type": "DocType",
-      "link_to": "Supplier",
+      "link_type": "Page",
+      "link_to": "cute-suppliers",
       "child": 1
     },
     {
       "type": "Link",
       "label": "รายงาน",
-      "link_type": "Report",
-      "link_to": "Purchase Order Analysis",
+      "link_type": "Page",
+      "link_to": "cute-purchase-reports",
       "child": 1
     },
     {
       "type": "Link",
       "label": "จัดหาและขอราคา",
-      "link_type": "DocType",
-      "link_to": "Request for Quotation",
+      "link_type": "Page",
+      "link_to": "cute-sourcing",
       "child": 1
     },
     {
       "type": "Link",
       "label": "รายการราคา",
-      "link_type": "DocType",
-      "link_to": "Item Price",
-      "child": 1,
-      "route_options": "{\"buying\": 1}"
+      "link_type": "Page",
+      "link_to": "cute-buying-prices",
+      "child": 1
     },
     {
       "type": "Section Break",

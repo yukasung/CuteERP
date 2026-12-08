@@ -14,17 +14,17 @@
   const destinations = {
     requests: [
       "คำขอซื้อ",
-      "/desk/material-request?material_request_type=Purchase",
+      "/desk/cute-erp/cute-material-requests",
     ],
     matching: [
       "ตรวจ 3-Way Match",
       "/desk/query-report/Purchase Order Analysis",
     ],
     returns: ["ส่งคืนผู้ขาย", "/desk/purchase-receipt?is_return=1"],
-    suppliers: ["ผู้ขาย", "/desk/supplier"],
-    reports: ["รายงานจัดซื้อ", "/desk/query-report/Purchase Order Analysis"],
+    suppliers: ["ผู้ขาย", "/desk/cute-erp/cute-suppliers"],
+    reports: ["รายงานจัดซื้อ", "/desk/cute-erp/cute-purchase-reports"],
     invoices: ["ใบแจ้งหนี้ซื้อ", "/desk/purchase-invoice"],
-    sourcing: ["จัดหาและขอราคา", "/desk/request-for-quotation"],
+    sourcing: ["จัดหาและขอราคา", "/desk/cute-erp/cute-sourcing"],
     payments: ["การจ่ายเงิน / AP", "/desk/payment-entry?payment_type=Pay"],
   };
   function link(key, label) {

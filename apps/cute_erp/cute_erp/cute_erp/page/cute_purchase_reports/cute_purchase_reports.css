@@ -1,0 +1,49 @@
+@import url("/assets/cute_erp/css/procurement.css?v=2");
+.cp-reports .report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.cp-reports .report-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px;
+}
+.cp-reports .cp-panel {
+  padding: 20px;
+  min-width: 0;
+}
+.cp-reports .report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cp-border);
+}
+.cp-reports .report-kpis strong {
+  font-size: 24px;
+  display: block;
+}
+.cp-reports .report-catalog {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cp-reports .report-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cp-reports .report-controls :is(input, select) {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: var(--card-bg, #fff);
+  color: inherit;
+}
+.cp-reports [hidden] {
+  display: none !important;
+}

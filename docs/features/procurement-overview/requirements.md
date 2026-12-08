@@ -43,3 +43,9 @@ The dashboard now includes invoice and payable metrics, a monthly spend chart,
 order and invoice status, supplier ranking, overdue invoices and combined recent
 activity. Use local permission-filtered records, a six-month initial period and
 TailAdmin controls. Shared suppliers follow Supplier master visibility.
+
+### Purchase material requests
+The purchase navigation and sidebar work queue open the Thai purchase-request list.
+Scope records by accessible company and display their material request purpose. Show the request
+number, type, transaction and required dates, status and approval when available.
+Offer search, pagination, the outstanding-items report and standard ERPNext forms.

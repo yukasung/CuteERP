@@ -83,3 +83,8 @@ Request purchase financial metrics only on the overview tab. Aggregate distinct
 permission-filtered document projections, use base currency for spend, and show
 outstanding amounts separately per payable-account currency. The matching link
 opens the standard order analysis report with ordered, received and billed figures.
+
+Ship the list as the app's cute-material-requests Desk Page, sharing its scoped
+TailAdmin stylesheet with the overview. Use permission-aware get_list, count visible records
+for pagination, and request the optional custom approval field only if
+readable. Creation and editing go through the native Material Request form.
