@@ -1,5 +1,7 @@
 # Environment Variables
 .env
+.DS_Store
+*.egg-info/
 
 # mounted volume
 sites
@@ -28,6 +30,11 @@ venv
 
 # NodeJS
 node_modules
+/apps/cute_erp/dist/
+/apps/cute_erp/build/
+
+# Local commercial UI reference; keep outside the public repository.
+/references/admin-template/
 
 # VitePress
 **/.vitepress/dist

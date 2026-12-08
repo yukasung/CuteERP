@@ -27,6 +27,9 @@ features:
 
 ## Browse the documentation
 
+For CuteERP customizations, start with the [development standards](standards/index.md)
+and [project baseline audit](standards/project-audit.md).
+
 Browse by the kind of help you need:
 
 - [Tutorials](10-tutorials/index.md): learn through guided exercises.

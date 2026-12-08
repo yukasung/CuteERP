@@ -1,3 +1,15 @@
+# CuteERP Workspace
+
+CuteERP extends ERPNext with custom forms and UI inspired by the local TailAdmin
+reference. Custom app source lives in [`apps/cute_erp`](apps/cute_erp/README.md),
+outside the ignored development bench. See its README for installation and tests.
+
+The first customization is the login and forgot-password screen at
+<http://development.localhost:8000/login>. Project instructions for Codex are in
+[`AGENTS.md`](AGENTS.md). See [customization standards](docs/standards/index.md)
+for development governance, SDD templates and the DEV → UAT → PROD workflow.
+The original Frappe Docker documentation follows.
+
 <div align="center">
   <img src="docs/public/frappe-docker.png" alt="Frappe Docker" width="80" />
   <h1>Frappe Docker</h1>

@@ -1,0 +1,81 @@
+/* TailAdmin-inspired patterns, scoped to CuteERP's login route. */
+body.cute-login-page {
+    color-scheme: light;
+    --bg-color: #fff;
+    --text-color: #344054;
+    --surface-base: #fff;
+    --ink-gray-9: #101828;
+    --ink-gray-6: #475467;
+    --ink-gray-5: #667085;
+    --outline-gray-2: #d0d5dd;
+    background: #fff;
+    color: #344054;
+    font-family: Inter, "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+}
+.cute-login-page .page-content-wrapper { padding: 0; min-height: 100svh; }
+.cute-login-page main { padding: 0; }
+.cute-login-page .page-header-wrapper,
+.cute-login-page .page-breadcrumbs,
+.cute-login-page .page-footer { display: none; }
+.cute-auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+.cute-auth-form { display: flex; flex-direction: column; min-width: 0; padding: 40px 48px 24px; }
+.cute-auth-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.cute-auth .cute-wordmark { display: inline-flex; align-items: center; gap: 12px; color: #101828; font-size: 23px; font-weight: 700; letter-spacing: -.7px; text-decoration: none; }
+.cute-mark { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #465fff; color: #fff; font-size: 27px; line-height: 1; }
+.cute-mark > span { position: absolute; width: 6px; height: 6px; bottom: 9px; right: 8px; border-radius: 50%; background: #a4bcfd; }
+.cute-auth-content { width: 100%; max-width: 440px; margin: auto; padding: 64px 0; }
+.cute-auth .page-card { width: 100%; max-width: none; min-height: auto; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; background: transparent; gap: 32px; }
+.cute-auth .page-card-head { gap: 0; }
+.cute-auth .page-card-head .app-logo { display: none; }
+.cute-auth .page-card-head-text { gap: 12px; }
+.cute-auth .page-card-head h4 { color: #101828; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.3; font-weight: 600; letter-spacing: -.8px; }
+.cute-auth .page-card-subtitle { color: #667085; font-size: 14px; line-height: 1.7; }
+.cute-auth .page-card-body { gap: 24px; }
+.cute-auth .page-card-body label { color: #344054; font-size: 14px; font-weight: 500; }
+.cute-auth .page-card-body input:is([type="text"], [type="email"], [type="password"]),
+.cute-auth #login_token { height: 48px; padding: 12px 16px; border: 1px solid #d0d5dd; border-radius: 8px; background: #fff; color: #101828; font-size: 14px; box-shadow: 0 1px 2px #1018280d; transition: border-color .15s, box-shadow .15s; }
+.cute-auth .page-card-body .password-field input { padding-right: 48px; }
+.cute-auth .page-card-body .toggle-password { right: 16px; width: 20px; height: 20px; }
+.cute-auth input:focus { outline: none; border-color: #8098f9 !important; box-shadow: 0 0 0 4px #465fff1f !important; }
+.cute-auth a { color: #465fff; }
+.cute-auth a:hover { color: #3641f5; }
+.cute-auth .es-button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; white-space: normal; }
+.cute-auth .es-button[data-variant="solid"] { background: #465fff; border: 1px solid #465fff; color: #fff; box-shadow: 0 1px 2px #1018280d; }
+.cute-auth .es-button[data-variant="solid"]:hover { background: #3641f5; border-color: #3641f5; }
+.cute-auth .es-button:disabled { opacity: .5; cursor: not-allowed; }
+.cute-auth .es-button[aria-busy="true"] { pointer-events: none; }
+.cute-auth .btn-login-option { border: 1px solid #e4e7ec; background: #f9fafb; color: #344054; gap: 8px; }
+.cute-auth .btn-login-option:hover { background: #f2f4f7; }
+.cute-auth .sign-up-message { color: #667085; font-size: 14px; line-height: 1.7; }
+.cute-auth .sign-up-message a { color: #465fff; }
+.cute-auth .page-card-body .es-alert { font-size: 14px; border-radius: 8px; }
+.cute-auth .field-error { color: #b42318; font-size: 13px; }
+.cute-auth :is(a, button, [role="button"]):focus-visible { outline: 3px solid #8098f9; outline-offset: 4px; }
+.cute-auth-footer { margin: 0; text-align: center; color: #98a2b3; font-size: 12px; line-height: 1.7; }
+.cute-auth-brand { display: flex; position: relative; overflow: hidden; align-items: center; justify-content: center; min-width: 0; padding: 80px 48px; background: #161950; color: #fff; }
+.cute-auth-brand::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px), radial-gradient(ellipse at 50% 45%, #465fff35, transparent 65%); background-size: 64px 64px, 64px 64px, 100% 100%; mask-image: radial-gradient(ellipse at center, #000, transparent 85%); }
+.cute-brand-content { position: relative; width: 100%; max-width: 430px; text-align: center; }
+.cute-brand-eyebrow { display: block; margin-bottom: 32px; color: #a4bcfd; font-size: 11px; font-weight: 600; letter-spacing: 2px; }
+.cute-auth .cute-wordmark-large { justify-content: center; gap: 14px; color: #fff; font-size: 36px; }
+.cute-wordmark-large .cute-mark { width: 48px; height: 48px; font-size: 32px; border-radius: 14px; }
+.cute-auth-brand h1 { margin: 32px 0 20px; color: #fff; font-size: clamp(30px, 3vw, 44px); line-height: 1.35; font-weight: 500; letter-spacing: -1px; }
+.cute-auth-brand p { max-width: 340px; margin: 0 auto; color: #b2b8dc; font-size: 15px; line-height: 1.8; }
+.cute-auth-brand:lang(th) p { max-width: none; white-space: nowrap; font-size: clamp(12px, 1.05vw, 15px); }
+.cute-brand-divider { width: 40px; height: 2px; margin: 32px auto 20px; background: #465fff; }
+.cute-brand-note { color: #a4bcfd; font-size: 13px; }
+.cute-brand-bottom { position: absolute; bottom: 28px; color: #959dc4; font-size: 12px; }
+.cute-languages { display: flex; gap: 12px; font-size: 13px; }
+@media (max-width: 1023px) {
+    .cute-auth { grid-template-columns: 1fr; }
+    .cute-auth-brand { display: none; }
+    .cute-auth-form { padding: 28px 32px 20px; min-height: 100svh; }
+    .cute-auth-content { padding: 56px 0; }
+}
+@media (max-width: 479px) {
+    .cute-auth-form { padding: 24px 24px 20px; }
+    .cute-auth-content { padding: 48px 0; }
+    .cute-auth .page-card { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cute-auth *, .cute-auth *::before { animation: none !important; transition: none !important; }
+}

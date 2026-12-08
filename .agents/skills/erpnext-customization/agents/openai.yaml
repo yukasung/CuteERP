@@ -1,0 +1,4 @@
+interface:
+  display_name: "ERPNext Customization"
+  short_description: "Plan and validate upgrade-friendly ERPNext changes"
+  default_prompt: "Use $erpnext-customization to plan and implement a supported ERPNext customization in DEV."

@@ -1,0 +1,5 @@
+web: bench serve --port 8000
+socketio: bench socketio
+watch: bash -lc 'cd apps/frappe && exec node esbuild --watch --live-reload'
+schedule: bench schedule
+worker: bench worker

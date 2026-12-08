@@ -1,0 +1,49 @@
+Sign in to CuteERP,เข้าสู่ระบบ CuteERP
+Language,ภาษา
+"Your everyday work, beautifully connected.",เชื่อมทุกงานในแต่ละวันให้เป็นหนึ่งเดียว
+Welcome to CuteERP,ยินดีต้อนรับสู่ CuteERP
+"YOUR WORKSPACE, SIMPLIFIED",พื้นที่ทำงานที่เรียบง่ายขึ้น
+A little simpler.,ทำงานง่ายขึ้น
+A lot more connected.,เชื่อมต่อกันได้มากกว่า
+"Bring your team, tasks, and business together in one welcoming workspace.",รวมทีม งาน และธุรกิจไว้ในพื้นที่ทำงานเดียวที่ใช้งานง่าย
+Made for a better working day.,เพื่อวันทำงานที่ดีกว่า
+Your business. All together.,ธุรกิจของคุณ เชื่อมถึงกัน
+Show password,แสดงรหัสผ่าน
+Hide password,ซ่อนรหัสผ่าน
+Sign In,เข้าสู่ระบบ
+Welcome! Please sign in to continue.,ยินดีต้อนรับ กรุณาเข้าสู่ระบบเพื่อดำเนินการต่อ
+Email,อีเมล
+Mobile,เบอร์โทรศัพท์
+Username,ชื่อผู้ใช้
+Password,รหัสผ่าน
+Forgot password?,ลืมรหัสผ่าน?
+Continue,เข้าสู่ระบบ
+Forgot Password?,ลืมรหัสผ่าน?
+"Please enter your email, we'll send you password reset link",กรอกอีเมลเพื่อรับลิงก์สำหรับตั้งรหัสผ่านใหม่
+Send Link,ส่งลิงก์
+Back to sign in,กลับไปเข้าสู่ระบบ
+Don't have an account?,ยังไม่มีบัญชี?
+Sign up,สมัครสมาชิก
+Email is required.,กรุณากรอกอีเมล
+Password is required.,กรุณากรอกรหัสผ่าน
+Invalid Email.,อีเมลไม่ถูกต้อง
+"Invalid credentials, try again.",บัญชีหรือรหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง
+Success,สำเร็จ
+Sent,ส่งแล้ว
+Reset link emailed,ส่งลิงก์ตั้งรหัสผ่านใหม่ทางอีเมลแล้ว
+Too many requests. Please try again later.,มีคำขอมากเกินไป กรุณาลองใหม่ภายหลัง
+Something went wrong.,เกิดข้อผิดพลาด
+Oops! Something went wrong.,เกิดข้อผิดพลาด กรุณาลองใหม่
+Login with LDAP,เข้าสู่ระบบด้วย LDAP
+Login with Email Link,เข้าสู่ระบบด้วยลิงก์อีเมล
+Login with password,เข้าสู่ระบบด้วยรหัสผ่าน
+Send login link,ส่งลิงก์เข้าสู่ระบบ
+Please check your email.,กรุณาตรวจสอบอีเมลของคุณ
+"If this email is registered with us, we have sent password reset instructions to it. Please check your inbox.",หากอีเมลนี้ลงทะเบียนไว้ เราได้ส่งคำแนะนำสำหรับตั้งรหัสผ่านใหม่แล้ว กรุณาตรวจสอบกล่องจดหมายของคุณ
+Password Reset,ตั้งรหัสผ่านใหม่
+Didn't receive the link?,ยังไม่ได้รับลิงก์?
+Resend,ส่งอีกครั้ง
+Login with {0},เข้าสู่ระบบด้วย {0}
+Verification,ยืนยันตัวตน
+Verification Code,รหัสยืนยัน
+Verify,ยืนยัน

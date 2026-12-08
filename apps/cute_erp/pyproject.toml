@@ -1,0 +1,17 @@
+[project]
+name = "cute_erp"
+authors = [{name = "CuteERP"}]
+description = "Custom ERPNext forms and interfaces for CuteERP"
+requires-python = ">=3.14"
+readme = "README.md"
+license = "MIT"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.62.2,<17.0.0"
+erpnext = ">=16.62.0,<17.0.0"
