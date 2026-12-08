@@ -1,0 +1,32 @@
+{
+  "doctype": "Page",
+  "name": "cute-boms",
+  "page_name": "cute-boms",
+  "title": "สูตรการผลิต",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Manufacturing User"
+    },
+    {
+      "role": "Manufacturing Manager"
+    },
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "Purchase Manager"
+    },
+    {
+      "role": "Purchase User"
+    }
+  ]
+}

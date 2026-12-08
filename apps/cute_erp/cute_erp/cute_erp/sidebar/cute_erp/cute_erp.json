@@ -188,65 +188,30 @@
     },
     {
       "type": "Link",
-      "label": "ภาพรวมการผลิต",
-      "link_type": "Workspace",
-      "link_to": "Manufacturing",
+      "label": "ภาพรวม",
+      "link_type": "Page",
+      "link_to": "cute-manufacturing",
       "child": 1
     },
     {
       "type": "Link",
       "label": "วางแผน",
-      "link_type": "DocType",
-      "link_to": "Production Plan",
+      "link_type": "Page",
+      "link_to": "cute-sales-forecast",
       "child": 1
     },
     {
       "type": "Link",
       "label": "การผลิต",
-      "link_type": "DocType",
-      "link_to": "Work Order",
+      "link_type": "Page",
+      "link_to": "cute-work-orders",
       "child": 1
     },
     {
       "type": "Link",
       "label": "ข้อมูลหลัก",
-      "link_type": "DocType",
-      "link_to": "BOM",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "แผนการผลิตรวม",
-      "link_type": "DocType",
-      "link_to": "Master Production Schedule",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "พยากรณ์ยอดขาย",
-      "link_type": "DocType",
-      "link_to": "Sales Forecast",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "แผนผังการผลิต / ใบงาน",
-      "link_type": "DocType",
-      "link_to": "Job Card",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "เวลาหยุดเครื่อง",
-      "link_type": "DocType",
-      "link_to": "Downtime Entry",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "สร้าง BOM",
-      "link_type": "DocType",
-      "link_to": "BOM Creator",
+      "link_type": "Page",
+      "link_to": "cute-boms",
       "child": 1
     },
     {

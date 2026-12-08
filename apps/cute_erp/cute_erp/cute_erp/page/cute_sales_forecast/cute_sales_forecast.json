@@ -1,0 +1,26 @@
+{
+  "doctype": "Page",
+  "name": "cute-sales-forecast",
+  "page_name": "cute-sales-forecast",
+  "title": "พยากรณ์ยอดขาย",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Manufacturing User"
+    },
+    {
+      "role": "Manufacturing Manager"
+    },
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Sales User"
+    },
+    {
+      "role": "Sales Manager"
+    }
+  ]
+}

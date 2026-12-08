@@ -1,0 +1,6 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-boms .cp-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.cp-boms .cp-list-heading { flex-wrap: wrap; gap: 12px; }
