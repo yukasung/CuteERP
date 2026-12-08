@@ -1,0 +1,26 @@
+{
+  "doctype": "Page",
+  "name": "cute-procurement",
+  "page_name": "cute-procurement",
+  "title": "Purchasing and Receiving",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Purchase User"
+    },
+    {
+      "role": "Purchase Manager"
+    },
+    {
+      "role": "Stock User"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

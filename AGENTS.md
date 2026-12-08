@@ -66,8 +66,9 @@ current scope; documentation/governance work does not authorize feature changes.
 
 ## Reload and verify after UI edits
 
-- After each UI change, reload the affected browser page and inspect the actual
-  result before reporting success. Use a separate test tab if the user's page has
+- After each UI change, the agent must reload the affected browser page itself
+  and inspect the result before reporting success. Do not routinely hand this
+  step to the user. Use a separate test tab if the user's page has
   unsaved input; do not discard user work to refresh it.
 - For CSS/JavaScript changes, bypass browser cache when reloading or use the
   project's versioned asset URL. Wait for a successful asset rebuild if required.

@@ -1,7 +1,8 @@
 # CuteERP custom app
 
-Frappe/ERPNext v16 customizations for CuteERP. The first feature is a
-TailAdmin-inspired login and forgot-password screen, with Thai translations.
+Frappe/ERPNext v16 customizations for CuteERP. The app includes a TailAdmin-inspired
+login and forgot-password screen plus a purchasing/receiving overview, with Thai
+translations.
 The app uses Frappe's existing login controller, forms, and authentication script.
 There is no separate React frontend or new authentication endpoint.
 
@@ -94,3 +95,59 @@ root. This app implements its own scoped CSS and text brand mark; it does not
 bundle the commercial template source or its assets. Existing upstream license
 notices apply to inherited Frappe templates and scripts. This app's source uses
 the workspace's MIT license.
+
+## Purchasing and receiving overview
+
+Open **CuteERP → Purchasing and Receiving** from the app launcher/Workspace, or
+<http://development.localhost:8000/desk/cute-procurement>. Existing users must
+reload Desk to receive the updated app/workspace navigation and translations.
+The page keeps the standard Desk header/sidebar and opens native PO/PR forms.
+
+After pulling this feature on an already installed DEV app, sync only this app's
+standard Page/Workspace metadata, then clear the site's cache:
+
+```sh
+bench --site development.localhost execute frappe.model.sync.sync_for --args '["cute_erp"]'
+bench --site development.localhost clear-cache
+```
+
+No bundled assets or schema patches are introduced by the overview; colocated
+page JS/CSS is loaded by Frappe. Do not trigger a full framework build or core
+migration just to load this page. New app installs include these metadata files
+normally. UAT/PROD promotion still requires the project's release gates.
+
+Required roles for the page/Workspace are Purchase User, Purchase Manager,
+Stock User, Stock Manager or System Manager. Actual data and create actions
+additionally depend on the relevant document/company permissions; these roles
+are not an authorization bypass. Existing custom roles can be reviewed for a
+scoped Page/Workspace access change using standard Frappe controls.
+
+The first view is an overview with six summary cells, PO status distribution,
+follow-up work and recently updated PO/PR documents. It uses the accessible default
+company or asks for a company. The orders tab initially shows pending orders.
+Cards follow company/supplier/document-date filters. Search/view
+filters affect the table only. Direct shipping and return receipts are excluded.
+Amounts retain each document's currency; no mixed-currency sum is calculated.
+
+Run focused query/service tests (in-memory fixtures, no business records written)
+and read-only installed metadata/API checks:
+
+```sh
+bench --site development.localhost execute cute_erp.tests.test_procurement.run_checks
+bench --site development.localhost execute cute_erp.tests.test_procurement.check_installed_page
+```
+
+From the workspace root, run client-state/render unit tests with existing Node.js:
+
+```sh
+node --test apps/cute_erp/cute_erp/tests/test_procurement_ui.cjs
+```
+
+These use lightweight test doubles and do not certify real browser behavior.
+The reference is `https://cuteerp.cocofriday.com/dashboard/purchase`; financial
+widgets from that page remain outside the procurement/receiving scope here.
+
+See the requirements, implementation and verification evidence under
+[`docs/features/procurement-overview`](../../docs/features/procurement-overview/validation.md).
+The test suite mocks role/record-permission boundaries: live multi-user/company
+security and nine-width browser checks are still required before UAT signoff.
