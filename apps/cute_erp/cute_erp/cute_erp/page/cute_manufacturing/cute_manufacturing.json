@@ -1,0 +1,14 @@
+{
+  "doctype": "Page",
+  "name": "cute-manufacturing",
+  "page_name": "cute-manufacturing",
+  "title": "ภาพรวมการผลิต",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {"role": "Manufacturing User"},
+    {"role": "Manufacturing Manager"},
+    {"role": "System Manager"}
+  ]
+}

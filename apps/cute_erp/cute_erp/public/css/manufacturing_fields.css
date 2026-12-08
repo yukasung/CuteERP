@@ -1,0 +1,38 @@
+/* Standard Desk lists and document forms reached from the manufacturing pages. */
+body:is(
+  [data-route^="List/Production Plan/"], [data-route="List/Production Plan"], [data-route^="Form/Production Plan/"],
+  [data-route^="List/Work Order/"], [data-route="List/Work Order"], [data-route^="Form/Work Order/"],
+  [data-route^="List/BOM/"], [data-route="List/BOM"], [data-route^="Form/BOM/"],
+  [data-route^="List/Sales Forecast/"], [data-route="List/Sales Forecast"], [data-route^="Form/Sales Forecast/"],
+  [data-route^="List/Job Card/"], [data-route="List/Job Card"], [data-route^="Form/Job Card/"],
+  [data-route^="List/Downtime Entry/"], [data-route="List/Downtime Entry"], [data-route^="Form/Downtime Entry/"],
+  [data-route="query-report/Exponential Smoothing Forecasting"]
+) {
+  & :is(.page-form, .form-layout) .frappe-control:not(.grid-row .frappe-control)
+    :is(input.form-control:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"], [type="color"]), select.form-control, textarea.form-control) {
+    min-height: 44px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    color: var(--text-color);
+    background-color: var(--card-bg, white);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+    font-family: inherit;
+    font-size: 14px;
+    &:focus {
+      border-color: #9cb9ff;
+      outline: 2px solid rgb(70 95 255 / 25%);
+      outline-offset: 0;
+    }
+    &:disabled, &[readonly] {
+      background-color: var(--subtle-fg);
+    }
+    &[aria-invalid="true"] { border-color: var(--red-500); }
+  }
+  & .has-error .form-control { outline: 1px solid var(--red-500); }
+  & :is(.page-form, .form-layout) .frappe-control:not(.grid-row .frappe-control)[data-fieldtype="Date"] input.form-control {
+    padding-inline-end: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='1.7'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+  }
+}

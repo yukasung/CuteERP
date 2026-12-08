@@ -1,0 +1,7 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-work-orders .cp-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.cp-work-orders .cp-list-heading { flex-wrap: wrap; gap: 12px; }
+.cp-work-orders progress { width: 72px; accent-color: var(--cp-primary); vertical-align: middle; }

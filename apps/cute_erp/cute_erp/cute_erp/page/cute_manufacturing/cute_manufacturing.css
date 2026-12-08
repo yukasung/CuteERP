@@ -1,0 +1,15 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-manufacturing .mf-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.cp-manufacturing .mf-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+}
+.cp-manufacturing .cp-panel { padding: 20px; min-width: 0; }
+.cp-manufacturing .mf-kpis strong { display: block; margin-top: 8px; font-size: 24px; }
+.cp-manufacturing .mf-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--cp-border); overflow-wrap: anywhere; }
+.cp-manufacturing .mf-trend { display: grid; grid-template-columns: minmax(64px, auto) 1fr; gap: 6px 16px; align-items: center; margin-top: 12px; }
+.cp-manufacturing meter { width: 100%; }

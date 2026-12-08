@@ -1,0 +1,13 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-forecast .cp-panel { padding: 20px; }
+.cp-forecast .forecast-total { display: block; font-size: 26px; margin-top: 6px; }
+.cp-forecast .cp-list-heading { flex-wrap: wrap; gap: 12px; }
+
+.cp-forecast-dialog .form-section .frappe-control:not(.grid-row .frappe-control) > .form-group .control-input > :is(input, select),
+.cp-forecast-dialog .form-section .link-field input {
+  min-height: 44px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background-color: var(--card-bg, white);
+}

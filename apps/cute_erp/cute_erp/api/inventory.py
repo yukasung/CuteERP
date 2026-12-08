@@ -8,7 +8,7 @@ from pypika.functions import Extract
 
 def visible(dt, fields, filters):
     permitted = frappe.get_meta(dt).get_permitted_fieldnames(user=frappe.session.user)
-    if not frappe.has_permission(dt, "read") or not set(fields + list(filters)) <= set(permitted) | {"name", "docstatus"}:
+    if not frappe.has_permission(dt, "read") or not set(fields + list(filters)) <= set(permitted) | {"name", "docstatus", "modified"}:
         return None
     return frappe.qb.get_query(dt, fields=list(dict.fromkeys(["name", *fields])), filters=filters,
                                distinct=True, ignore_permissions=False).as_("visible")
