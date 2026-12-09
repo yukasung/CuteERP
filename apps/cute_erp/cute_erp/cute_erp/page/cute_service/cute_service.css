@@ -1,0 +1,12 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-service .service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap: 16px;
+}
+.cp-service .cp-panel { padding: 20px; min-width: 0; }
+.cp-service .service-value { display: block; margin-top: 8px; font-size: 24px; }
+.cp-service .service-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--cp-border); }
+.cp-service .service-month { display: grid; grid-template-columns: 5em minmax(0,1fr) minmax(0,1fr); gap: 12px; margin-top: 12px; }
+.cp-service meter { display: block; width: 100%; }

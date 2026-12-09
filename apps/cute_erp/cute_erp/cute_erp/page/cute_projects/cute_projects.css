@@ -1,0 +1,23 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-projects .project-totals {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+}
+.cp-projects .project-totals article { padding: 20px; }
+.cp-projects .project-totals strong { display: block; margin-top: 8px; font-size: 22px; overflow-wrap: anywhere; }
+.cp-projects .cp-list-heading { flex-wrap: wrap; gap: 12px; }
+.cp-projects .cp-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+
+.cp-projects .project-finance { padding: 20px; }
+.cp-projects .project-finance .cp-list-heading { padding: 0 0 16px; }
+.cp-projects .project-finance dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.cp-projects .project-finance dt { color: var(--cp-muted); font-weight: 400; }
+.cp-projects .project-finance dd { margin: 4px 0 0; font-weight: 600; }
+.cp-projects .project-reports { display: flex; flex-wrap: wrap; gap: 12px; padding: 20px; }

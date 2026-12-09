@@ -1,0 +1,15 @@
+{
+  "doctype": "Page",
+  "name": "cute-projects",
+  "page_name": "cute-projects",
+  "title": "โครงการและต้นทุน",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {"role": "Desk User"},
+    {"role": "Projects User"},
+    {"role": "Projects Manager"},
+    {"role": "System Manager"}
+  ]
+}
