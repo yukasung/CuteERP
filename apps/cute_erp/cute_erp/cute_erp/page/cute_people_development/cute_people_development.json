@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-people-development",
+  "page_name": "cute-people-development",
+  "title": "พัฒนาบุคลากร",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"HR User"},{"role":"HR Manager"},{"role":"System Manager"}]
+}

@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-attendance",
+  "page_name": "cute-attendance",
+  "title": "การเข้างาน",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"HR User"},{"role":"HR Manager"},{"role":"Employee"},{"role":"System Manager"}]
+}

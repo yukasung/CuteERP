@@ -1,0 +1,5 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-development .cp-filters {grid-template-columns:minmax(0,360px)}
+.cp-development .cp-tabs {display:flex;flex-wrap:wrap}
+.cp-development .development-actions {display:flex;flex-wrap:wrap;gap:12px;padding:0 20px 20px}
+.cp-development .development-actions:empty {display:none}

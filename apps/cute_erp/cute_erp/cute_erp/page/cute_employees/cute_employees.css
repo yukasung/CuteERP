@@ -1,0 +1,5 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-employees .cp-list-heading {flex-wrap:wrap;gap:12px}
+.cp-employees .cp-filters {grid-template-columns:minmax(0,360px)}
+.cp-employees .employee-avatar {display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#eef4ff;color:#3538cd;margin-inline-end:8px}
+.cp-employees th button {background:transparent;color:inherit;border:0;font:inherit;padding:4px;cursor:pointer}

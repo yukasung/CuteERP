@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-employees",
+  "page_name": "cute-employees",
+  "title": "ทะเบียนพนักงาน",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"HR User"},{"role":"HR Manager"},{"role":"Employee"},{"role":"System Manager"}]
+}
