@@ -1,0 +1,1 @@
+Expose financial statements in the Cute ERP Reports and Analysis menu. Account users select the company, dates and statement. Display the native report totals and allow opening the full report with the same filters.

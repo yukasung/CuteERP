@@ -276,8 +276,8 @@
     {
       "type": "Link",
       "label": "รายงาน & วิเคราะห์",
-      "link_type": "Workspace",
-      "link_to": "Financial Reports",
+      "link_type": "Page",
+      "link_to": "cute-reports",
       "child": 0
     },
     {
