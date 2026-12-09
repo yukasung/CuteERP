@@ -14,6 +14,7 @@ routes customization tasks through these standards.
 | Choose a mechanism | [Customization](customization.md) |
 | App boundaries and evidence | [Architecture](architecture.md) |
 | Pages, forms and branding | [Frontend](frontend.md) |
+| Inputs, forms and shared components | [Component rules](ui-components.md) |
 | Device coverage | [Responsive design](responsive-design.md) |
 | Design and accessibility | [UI/UX](ui-ux.md) |
 | Events and extensions | [Backend](backend.md) |

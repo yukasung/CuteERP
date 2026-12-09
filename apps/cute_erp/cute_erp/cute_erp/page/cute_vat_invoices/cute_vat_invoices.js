@@ -14,11 +14,13 @@
     const available = Object.keys(tabs).filter(k=>frappe.model.can_read(k==="groups"?"Supplier Group":dt));
     root.html(`<header class="cp-intro"><div><h2>ภาษีซื้อและภาษีขาย</h2><p>จัดกลุ่มผู้ขาย บันทึกใบกำกับภาษี และดูยอดตามเดือนรายงาน</p></div><div class="cp-actions"><a class="cp-button cp-secondary" href="/desk/cute-erp/cute-accounting">ภาพรวมบัญชี</a><button class="cp-button cp-secondary" data-refresh>รีเฟรช</button><button class="cp-button cp-primary" data-new></button></div></header>
       <nav class="cp-tabs" aria-label="ภาษีซื้อและภาษีขาย">${available.map(k=>`<button data-tab="${k}">${tabs[k]}</button>`).join("")}</nav>
-      <section class="cp-filter-card"><div class="cp-filters"><div data-company></div><label data-period class="cp-select-field">เดือนรายงาน<input type="month" value="${frappe.datetime.get_today().slice(0,7)}"></label></div></section>
+      <section class="cp-filter-card"><div class="cp-filters"><div data-company></div><div data-period data-date-field="period" data-date-label="เดือนรายงาน"></div></div></section>
       <section class="cp-list-card"><div class="cp-list-heading"><h3 data-title></h3><label class="cp-search">${frappe.utils.icon("search","sm")}<input type="search" maxlength="140" aria-label="ค้นหารายการ"></label></div>
       <div class="cp-table-scroll"><table><thead></thead><tbody aria-live="polite"></tbody></table></div><footer class="cp-pagination"><span data-range></span><div><label>รายการต่อหน้า <select data-size><option>10</option><option selected>20</option><option>50</option></select></label><button class="cp-button cp-secondary" data-prev>ก่อนหน้า</button><button class="cp-button cp-secondary" data-next>ถัดไป</button></div></footer></section>`);
     let tab=available[0], pageSize=20, offset=0, revision=0, timer;
     const company=frappe.ui.form.make_control({parent:find("[data-company]"),render_input:true,df:{fieldname:"company",fieldtype:"Link",options:"Company",label:"บริษัท",onchange:reset}});
+    const dates = cute_erp.date_fields(root, reset, {period: {view: "months", minView: "months"}});
+    dates.period.set_input(frappe.datetime.get_today().slice(0,7)+"-01");
     function select(k) {
       tab=k;
       find("[data-tab]").each((_,el)=>$(el).attr("aria-selected",String(el.dataset.tab===tab)));
@@ -45,7 +47,7 @@
       notice("กำลังโหลด…");
       try {
         if (report) {
-          const month=find("input[type=month]").val();
+          const month=dates.period.get_value()?.slice(0,7);
           if (!month) return notice("เลือกเดือนรายงาน");
           const {message:rows}=await frappe.call({method:"cute_erp.api.accounting.vat_summary",args:{company:selected,month:month+"-01"}});
           if(id!==revision)return;
@@ -80,12 +82,12 @@
       select(this.dataset.tab);
     });
     find("[data-new]").on("click",()=>tab==="groups"?frappe.new_doc("Supplier Group"):frappe.new_doc(dt,{company:company.get_value(),kind:tab}));
-    find("[data-refresh]").on("click",load);find("input[type=month]").on("change",reset);
+    find("[data-refresh]").on("click",load);
     find("input[type=search]").on("input",()=>{++revision;clearTimeout(timer);timer=setTimeout(reset,220);});
     find("[data-prev]").on("click",()=>{offset-=pageSize;load();});find("[data-next]").on("click",()=>{offset+=pageSize;load();});
     wrapper.refresh_vat=load;
     const requested=new URLSearchParams(window.location.search).get("vat_tab");
-    select(available.find(k=>routes[k]===requested) || tab);const initial=frappe.defaults.get_user_default("Company");if(initial)company.set_value(initial);
+    select(available.find(k=>routes[k]===requested) || tab);const initial=cute_erp.company_default();if(initial)company.set_value(initial);
   };
   page.on_page_show=wrapper=>wrapper.refresh_vat?.();
 })();

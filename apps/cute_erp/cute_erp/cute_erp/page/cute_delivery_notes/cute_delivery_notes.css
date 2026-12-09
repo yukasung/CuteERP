@@ -15,19 +15,8 @@
 .cp-deliveries .cp-filters {
   margin-top: 16px;
 }
-.cp-deliveries .cp-filters input[type="date"] {
-  width: 100%;
-  height: 44px;
-  display: block;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: var(--card-bg, #fff);
-}
-.cp-deliveries
-  input[type="date"]:not(:focus):not(.has-date)::-webkit-datetime-edit {
-  opacity: 0;
-}
+
+
 .cp-deliveries th button {
   border: 0;
   background: transparent;

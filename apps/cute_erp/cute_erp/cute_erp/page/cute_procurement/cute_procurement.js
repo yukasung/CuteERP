@@ -306,6 +306,7 @@
           },
         });
       }
+      if (frappe.boot.cute_single_company) this.controls.company.set_input(frappe.boot.cute_single_company);
       this.root.on("click", "[data-action]", (event) => {
         const action = event.currentTarget.dataset.action;
         if (action === "refresh") this.load();

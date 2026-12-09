@@ -60,6 +60,6 @@ frappe.pages["cute-people-development"].on_page_load = wrapper => {
   }
   tabs.forEach((label,index)=>$("<button>",{"data-tab":index,text:__(label)}).appendTo(root.find("nav")).on("click",()=>{tab=index;render();}));
   root.find("[data-refresh]").on("click",load);
-  const initial=frappe.defaults.get_user_default("Company");
+  const initial=cute_erp.company_default();
   if(initial)company.set_value(initial);else load();
 };

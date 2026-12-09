@@ -90,7 +90,7 @@
         onchange: first,
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     async function load() {
       clearTimeout(timer);
       const id = ++serial,

@@ -22,7 +22,7 @@
       find = (s) => root.find(s);
     const allowed = frappe.boot.user.can_create.includes("Delivery Trip");
     root.html(`<header class="cp-intro"><div><small>สินค้าและคลังสินค้า</small><h2>จัดรถส่งของ</h2></div><div class="cp-actions"><a class="cp-text-button" href="/desk/cute-erp/cute-wms">WMS</a><a class="cp-button cp-secondary" href="/desk/vehicle">จัดการรถ</a></div></header>
-  <section class="cp-filter-card"><h3>วันส่ง</h3><p>ใบสั่งขายที่ครบกำหนดส่งและยังส่งไม่ครบ กับใบส่งของที่ลงวันที่นี้</p><div class="cp-filters"><div data-company></div><label>วันส่ง<input type="date" data-day></label><label><input type="checkbox" data-overdue> รวมใบสั่งขายที่เลยกำหนดส่ง</label>${button(
+  <section class="cp-filter-card"><h3>วันส่ง</h3><p>ใบสั่งขายที่ครบกำหนดส่งและยังส่งไม่ครบ กับใบส่งของที่ลงวันที่นี้</p><div class="cp-filters"><div data-company></div><div data-date-field="day" data-date-label="วันส่ง"></div><label><input type="checkbox" data-overdue> รวมใบสั่งขายที่เลยกำหนดส่ง</label>${button(
     "refresh",
     "รีเฟรช"
   )}</div></section>
@@ -46,8 +46,9 @@
       });
     const company = control("company", "บริษัท", "Company", reset),
       vehicle = control("vehicle", "รถ", "Vehicle");
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
-    find("[data-day]").val(frappe.datetime.get_today());
+    company.set_input(cute_erp.company_default() || "");
+    const dates = cute_erp.date_fields(root, reset);
+    dates.day.set_input(frappe.datetime.get_today());
     function reset() {
       stops = [];
       pages = { orders: 1, notes: 1, trips: 1 };
@@ -152,7 +153,7 @@
     async function load() {
       const id = ++seq,
         c = company.get_value(),
-        day = find("[data-day]").val();
+        day = dates.day.get_value();
       find("[data-stat]").text("—");
       find("[data-orders],[data-notes],[data-trips]").text(
         c && day ? "กำลังโหลด…" : "เลือกบริษัทและวันส่ง"
@@ -182,7 +183,6 @@
       }
     }
     root
-      .on("change", "[data-day]", reset)
       .on("change", "[data-overdue]", () => {
         pages.orders = 1;
         load();
@@ -216,7 +216,7 @@
         method: "cute_erp.api.delivery_planning.prepare_trip",
         args: {
           company: company.get_value(),
-          day: find("[data-day]").val(),
+          day: dates.day.get_value(),
           notes: stops.map((s) => s.name),
           vehicle: vehicle.get_value(),
         },

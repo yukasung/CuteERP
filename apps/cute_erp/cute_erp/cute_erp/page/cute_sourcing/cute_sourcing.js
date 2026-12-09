@@ -88,7 +88,7 @@
         },
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     function cells(r, metrics) {
       const status = ["ร่าง", "ยื่นแล้ว", "ยกเลิก"][r.docstatus];
       switch (section) {

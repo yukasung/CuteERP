@@ -1,0 +1,124 @@
+/* TailAdmin DatePicker and Label styles on Frappe's editable Desk controls. */
+.frappe-control[data-fieldname]:is([data-fieldtype="Date"], [data-fieldtype="Datetime"], [data-fieldtype="DateRange"]) {
+  --date-surface: transparent;
+  --date-border: #d0d5dd;
+  --date-text: #1d2939;
+  --date-label: #344054;
+  --date-placeholder: #98a2b3;
+  --date-focus: #9cb9ff;
+  --date-icon-position: right 12px center;
+
+  & label.control-label {
+    margin-block-end: 6px;
+    color: var(--date-label);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  & input.form-control[data-fieldname] {
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 10px 0;
+    padding-inline: 16px 40px;
+    border: 1px solid var(--date-border);
+    border-radius: 8px;
+    background: var(--date-surface) url("/assets/cute_erp/images/tailadmin-calendar.svg") var(--date-icon-position) / 24px 24px no-repeat;
+    color: var(--date-text);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: start;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+
+    &::placeholder { color: var(--date-placeholder); }
+    &:focus {
+      outline: 2px solid transparent;
+      border-color: var(--date-focus);
+      box-shadow: 0 0 0 3px rgb(70 95 255 / 20%);
+    }
+    &[aria-invalid="true"] { border-color: var(--red-500, #f04438); }
+  }
+
+  &[dir="rtl"], [dir="rtl"] & { --date-icon-position: left 12px center; }
+  [data-theme="dark"] & {
+    --date-surface: #101828;
+    --date-border: #344054;
+    --date-text: rgb(255 255 255 / 90%);
+    --date-label: #98a2b3;
+    --date-placeholder: rgb(255 255 255 / 30%);
+    --date-focus: #252dae;
+  }
+}
+
+/* Frappe mounts its calendar outside the form. Time-only pickers keep their compact layout. */
+.datepickers-container .datepicker:has(.datepicker--cells) {
+  --calendar-ink: #1d2939;
+  --calendar-secondary: #667085;
+  --calendar-muted: #98a2b3;
+  --calendar-border: #e4e7ec;
+  --calendar-surface: #fff;
+  --calendar-hover: #f2f4f7;
+  --calendar-range: #ecf3ff;
+  box-sizing: border-box;
+  width: min(350px, calc(100vw - 24px));
+  padding: 20px;
+  border: 1px solid var(--calendar-border);
+  border-radius: 12px;
+  background: var(--calendar-surface);
+  color: var(--calendar-ink);
+  font-family: var(--font-stack);
+  box-shadow: 0 4px 8px -2px rgb(16 24 40 / 10%), 0 2px 4px -2px rgb(16 24 40 / 6%);
+
+  & .datepicker--pointer { display: none; }
+  & .datepicker--nav { padding: 0; border: 0; align-items: center; }
+  & .datepicker--nav-title,
+  & .datepicker--nav-title i {
+    color: var(--calendar-ink);
+    font-size: 18px;
+    font-weight: 600;
+    font-style: normal;
+  }
+  & .datepicker--nav-action { color: var(--calendar-ink); border-radius: 8px; }
+  & .datepicker--nav-action svg path { stroke: currentColor; }
+  & .datepicker--content { padding: 0; }
+  & .datepicker--days-names { margin: 24px 0 16px; }
+  & .datepicker--day-name {
+    color: var(--calendar-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: none;
+  }
+  & .datepicker--cells-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  & .datepicker--cell { color: var(--calendar-ink); font-size: 14px; font-weight: 500; }
+  & .datepicker--cell-day {
+    justify-self: center;
+    width: min(100%, 40px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  & .datepicker--cell:is(.-other-month-, .-other-decade-, .-disabled-) { color: var(--calendar-muted); }
+  & .datepicker--cell.-current-:not(.datepicker--cell-day) { box-shadow: inset 0 0 0 1px var(--calendar-muted); }
+  & .datepicker--cell-day.-current- { box-shadow: none; }
+  & .datepicker--cell.-focus- { background: var(--calendar-hover); }
+  & .datepicker--cell.-in-range- { border-radius: 0; background: var(--calendar-range); }
+  & .datepicker--cell:is(.-selected-, .-range-from-, .-range-to-) {
+    background: #465fff;
+    color: #fff;
+    border-color: transparent;
+  }
+  & .datepicker--cells-months, & .datepicker--cells-years { margin-top: 16px; }
+  & .datepicker--buttons { margin-top: 12px; border-color: var(--calendar-border); }
+  & .datepicker--button { color: var(--calendar-ink); }
+  [data-theme="dark"] & {
+    --calendar-ink: #f9fafb;
+    --calendar-secondary: #d0d5dd;
+    --calendar-muted: #98a2b3;
+    --calendar-border: #344054;
+    --calendar-surface: #1a2231;
+    --calendar-hover: #344054;
+    --calendar-range: #263354;
+  }
+}

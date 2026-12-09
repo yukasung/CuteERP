@@ -20,7 +20,6 @@
     );
     const find = (s) => root.find(s);
     root.html(`<header class="cp-intro"><div><h2>รับคืนสินค้า</h2><p>ติดตามสินค้าคืนและสถานะการนำกลับเข้าสต็อก</p></div></header>
-     <nav class="cp-tabs" aria-label="งานคลังสินค้า"><a class="cp-text-button" href="/desk/cute-erp/cute-inventory">ภาพรวม</a><a class="cp-text-button" href="/desk/cute-erp/cute-inventory-items">สินค้า</a><a class="cp-text-button" href="/desk/stock/query-report/Stock%20Balance">ระดับสต็อก</a><a class="cp-text-button" href="/desk/stock-entry">รับ-จ่าย-โอน</a><button aria-selected="true" aria-current="page">รับคืน</button><a class="cp-text-button" href="/desk/query-report/Stock%20Ledger">รายงานสต็อก</a></nav>
      <section class="cp-filter-card"><div class="cp-range-heading"><div><h3>รายการรับคืน</h3><p>เลือกใบขายต้นทางเพื่อตรวจรายการสินค้า จำนวนคืน และมูลค่าในใบลดหนี้</p></div><div class="cp-actions"><a class="cp-button cp-secondary" href="/desk/quality-inspection">ตรวจสอบคุณภาพ</a><button class="cp-button cp-primary" data-create hidden>รับคืนสินค้าใหม่</button></div></div><div class="cp-filters"><div data-company></div></div></section>
      <div class="return-stats">${[
        ["total", "ใบคืนทั้งหมด"],
@@ -66,7 +65,7 @@
         },
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     const notice = (t) =>
       find("tbody").html(
         `<tr><td colspan="7" class="cp-panel-empty">${esc(t)}</td></tr>`

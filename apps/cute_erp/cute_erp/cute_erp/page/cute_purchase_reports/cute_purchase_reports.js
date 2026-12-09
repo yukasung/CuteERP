@@ -52,7 +52,7 @@
           `<button data-days="${v}" aria-pressed="${v === 180}">${t}</button>`
       )
       .join("")}</div></div>
-    <div class="report-controls"><div data-company></div><label data-custom hidden>ตั้งแต่วันที่<input type="date" data-start></label><label data-custom hidden>ถึงวันที่<input type="date" data-end></label></div></section>
+    <div class="report-controls"><div data-company></div><div data-custom hidden data-date-field="start" data-date-label="ตั้งแต่วันที่"></div><div data-custom hidden data-date-field="end" data-date-label="ถึงวันที่"></div></div></section>
     <div data-summary aria-live="polite"></div>
     ${panel(
       "รายงานมาตรฐาน",
@@ -81,7 +81,7 @@
       ])}${options("แสดงเป็น", "value_quantity", [
         ["Value", "มูลค่า"],
         ["Quantity", "จำนวน"],
-      ])}<label>ตั้งแต่วันที่<input type="date" data-filter="from_date"></label><label>ถึงวันที่<input type="date" data-filter="to_date"></label>${options(
+      ])}<div data-date-field="from_date" data-date-label="ตั้งแต่วันที่"></div><div data-date-field="to_date" data-date-label="ถึงวันที่"></div>${options(
         "ช่วงเวลา",
         "range",
         [
@@ -104,10 +104,12 @@
         onchange: load,
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
-    find("[data-start]").val(frappe.datetime.add_days(today, -179));
-    find("[data-end],[data-filter=to_date]").val(today);
-    find("[data-filter=from_date]").val(frappe.datetime.add_days(today, -365));
+    company.set_input(cute_erp.company_default() || "");
+    const dates = cute_erp.date_fields(root, load);
+    dates.start.set_input(frappe.datetime.add_days(today, -179));
+    dates.end.set_input(today);
+    dates.to_date.set_input(today);
+    dates.from_date.set_input(frappe.datetime.add_days(today, -365));
     function render(d) {
       const money = (v, c = d.currency) =>
         v == null ? "—" : esc(format_currency(v, c));
@@ -199,8 +201,8 @@
     }
     async function load() {
       const id = ++serial,
-        start = find("[data-start]").val(),
-        end = find("[data-end]").val(),
+        start = dates.start.get_value(),
+        end = dates.end.get_value(),
         selected = company.get_value();
       find("[data-period]").text(
         start && end
@@ -231,16 +233,15 @@
       $(this).attr("aria-pressed", "true");
       find("[data-custom]").prop("hidden", !!n);
       if (n) {
-        find("[data-start]").val(frappe.datetime.add_days(today, 1 - n));
-        find("[data-end]").val(today);
+        dates.start.set_input(frappe.datetime.add_days(today, 1 - n));
+        dates.end.set_input(today);
         load();
       }
     });
     root
-      .on("click", "[data-refresh]", load)
-      .on("change", "[data-start],[data-end]", load);
+      .on("click", "[data-refresh]", load);
     root.on("click", "[data-run]", () => {
-      const filters = { company: company.get_value(), curves: "select" };
+      const filters = { company: company.get_value(), curves: "select", from_date: dates.from_date.get_value(), to_date: dates.to_date.get_value() };
       find("[data-filter]").each(function () {
         filters[this.dataset.filter] = this.value;
       });

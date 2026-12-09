@@ -51,7 +51,7 @@ frappe.pages["cute-payroll-runs"].on_page_load = wrapper => {
   root.find("[data-new]").on("click",()=>frappe.new_doc("Payroll Entry",{company:company.get_value()}));
   root.find("[data-refresh]").on("click",load);
   wrapper.refresh_payroll=load;
-  const initial=frappe.defaults.get_user_default("Company");
+  const initial=cute_erp.company_default();
   if(initial)company.set_value(initial);else load();
 };
 frappe.pages["cute-payroll-runs"].on_page_show=wrapper=>wrapper.refresh_payroll?.();

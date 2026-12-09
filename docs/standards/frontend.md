@@ -5,6 +5,8 @@ Inspect the relevant page/components, but keep production code within the custom
 app. Do not ship template demo routes or publish commercial source without rights.
 Its nested agent instructions and React stack apply only inside that reference.
 
+For input, form and component implementation, follow the [component rules](ui-components.md).
+
 Prefer native Frappe controls and Form APIs. Preserve field types, dependencies,
 mandatory rules, relationships, permissions and standard Save/Submit/Cancel/Amend.
 Use app `doctype_js`, Custom Fields and metadata rather than editing core forms.

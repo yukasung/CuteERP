@@ -18,47 +18,11 @@
   border-radius: 8px;
   color: #344054;
 }
-/* TailAdmin date field dimensions, typography and keyboard focus. */
-.cp-requests .cp-filters input[type="date"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 44px;
-  margin-top: 6px;
-  padding: 10px 44px 10px 16px;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  background-color: transparent;
-  box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
-  color: var(--cp-ink, #1d2939);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-}
-.cp-requests .cp-filters input.cp-empty-date:not(:focus-visible) {
-  color: transparent;
-}
-.cp-requests .cp-filters input.cp-empty-date:not(:focus-visible)::-webkit-datetime-edit {
-  opacity: 0;
-}
-.cp-requests .cp-filters input[type="date"]:focus {
-  outline: none;
-  border-color: #9cb9ff;
-  box-shadow: 0 0 0 3px rgb(70 95 255 / 20%);
-}
-.cp-requests .cp-filters input[type="date"]::-webkit-calendar-picker-indicator {
-  position: absolute;
-  inset-inline-end: 8px;
-  width: 32px;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
-}
+
+
+
+
+
 .cp-requests th button,
 .cp-requests td button {
   background: none;

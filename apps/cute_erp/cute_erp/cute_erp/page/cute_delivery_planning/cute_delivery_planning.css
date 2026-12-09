@@ -11,14 +11,7 @@
   display: block;
   font-size: 24px;
 }
-.cp-plan input[type="date"] {
-  height: 44px;
-  display: block;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: var(--card-bg, #fff);
-}
+
 .cp-plan .plan-stop {
   display: flex;
   align-items: center;

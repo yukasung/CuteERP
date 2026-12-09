@@ -17,7 +17,7 @@ body[data-route$="query-report/Stock Balance" i] .page-form {
   margin-bottom: 20px;
   border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius);
-  background: var(--sb-surface);
+  background-color: var(--sb-surface);
 }
 body[data-route$="query-report/Stock Balance" i] .page-form .form-group {
   margin: 0;
@@ -36,14 +36,9 @@ body[data-route$="query-report/Stock Balance" i] .page-form .form-control:focus-
   outline: 3px solid rgb(70 95 255 / 20%);
   border-color: #9cb9ff;
 }
-body[data-route$="query-report/Stock Balance" i] .page-form [data-fieldtype="Date"] input {
-  padding-inline-end: 38px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='1.7'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
-  background-position: right 12px center;
-  background-repeat: no-repeat;
-}
+
 body[data-route$="query-report/Stock Balance" i] :is(.report-wrapper:not(:empty), .report-summary, .layout-main-section > .flex.justify-center) {
-  background: var(--sb-surface);
+  background-color: var(--sb-surface);
   border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius);
 }

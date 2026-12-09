@@ -8,7 +8,7 @@
     const esc = value => frappe.utils.escape_html(String(value ?? "—"));
     root.html(`<header class="cp-intro"><div><h2>พยากรณ์ยอดขายเพื่อวางแผนผลิต</h2><p>คาดการณ์ความต้องการสินค้ารายสัปดาห์หรือรายเดือน เพื่อวางแผนกำลังผลิตก่อนรับใบสั่งขาย</p></div><div class="cp-actions"><button data-refresh class="cp-button cp-secondary">รีเฟรช</button><button data-new class="cp-button cp-primary">สร้างแผนพยากรณ์</button></div></header>
       <nav class="cp-tabs" aria-label="งานผลิต"><a class="cp-text-button" href="/desk/cute-erp/cute-manufacturing">ภาพรวมการผลิต</a><a class="cp-text-button" href="/desk/cute-erp/production-plan">แผนการผลิต</a><button aria-selected="true" aria-current="page">พยากรณ์ยอดขาย</button></nav>
-      <section class="cp-filter-card"><div class="cp-filters manufacturing-company"><div class="forecast-company"></div></div></section>
+      <section class="cp-filter-card"><div class="cp-filters manufacturing-company"><div class="forecast-company" data-company></div></div></section>
       <section class="cp-panel">แผนพยากรณ์ทั้งหมด<strong class="forecast-total">—</strong></section>
       <section class="cp-list-card"><div class="cp-list-heading"><h3>แผนพยากรณ์ยอดขาย</h3><label class="cp-search">${frappe.utils.icon("search","sm")}<input type="search" maxlength="140" aria-label="ค้นหาเลขที่แผนพยากรณ์" placeholder="ค้นหาแผนพยากรณ์..."></label></div>
       <div class="cp-table-scroll"><table><thead><tr>${["เลขที่","บริษัท","ความถี่","เริ่มพยากรณ์","จำนวนรอบ","สถานะ"].map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody aria-live="polite"></tbody></table></div>
@@ -114,7 +114,7 @@
     find("[data-next]").on("click",() => {start += 20; load();});
     find("input[type=search]").on("input",() => {clearTimeout(timer); ++revision; timer = setTimeout(reset,220);});
     wrapper.refresh_forecasts = load;
-    const initial = frappe.defaults.get_user_default("Company");
+    const initial = cute_erp.company_default();
     if (initial) company.set_value(initial);
     else load();
   };

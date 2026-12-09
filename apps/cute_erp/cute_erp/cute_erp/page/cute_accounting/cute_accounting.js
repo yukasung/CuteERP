@@ -63,7 +63,7 @@
       find("[data-days]").attr("aria-pressed","false"); $(this).attr("aria-pressed","true"); load();
     });
     wrapper.refresh_accounting=load;
-    const initial=frappe.defaults.get_user_default("Company");
+    const initial=cute_erp.company_default();
     if (initial) company.set_value(initial); else load();
   };
   page.on_page_show = wrapper => wrapper.refresh_accounting?.();
