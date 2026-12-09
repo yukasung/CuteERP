@@ -1,0 +1,1 @@
+Use an app-owned Desk Page and read-only summary API. Query permitted submitted documents using base net totals in company currency, and count overdue documents with positive outstanding amounts. Use native Desk permissions for destination navigation. Install with normal site migration and refresh caches. Restore prior app_home and sidebar to roll back.

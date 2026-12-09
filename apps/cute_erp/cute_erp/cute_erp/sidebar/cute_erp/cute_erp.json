@@ -9,9 +9,10 @@
   "items": [
     {
       "type": "Link",
-      "label": "หน้าหลัก",
-      "link_type": "Workspace",
-      "link_to": "CuteERP",
+      "label": "ภาพรวม",
+      "icon": "layout-dashboard",
+      "link_type": "Page",
+      "link_to": "cute-dashboard",
       "child": 0
     },
     {

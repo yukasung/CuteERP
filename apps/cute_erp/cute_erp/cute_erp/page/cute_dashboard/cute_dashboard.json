@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-dashboard",
+  "page_name": "cute-dashboard",
+  "title": "หน้าหลัก",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"Desk User"}]
+}
