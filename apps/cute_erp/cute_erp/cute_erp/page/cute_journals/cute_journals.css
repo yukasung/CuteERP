@@ -1,0 +1,8 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+
+.cp-journals .cp-filters { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.cp-journals .cp-list-heading, .cp-journals .cp-pagination { flex-wrap:wrap; gap:12px; }
+.cp-journals .journal-sort { border:0; background:transparent; color:inherit; font:inherit; padding:6px 0; }
+.cp-journals th:nth-child(4), .cp-journals th:nth-child(5), .cp-journals td.amount { text-align:end; }
+.cp-journals td.amount { font-variant-numeric:tabular-nums; }
+.cp-journals .journal-status { background:var(--cp-subtle); padding:4px 10px; border-radius:20px; white-space:nowrap; }

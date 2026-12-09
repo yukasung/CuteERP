@@ -1,0 +1,5 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-vat .cp-list-heading, .cp-vat .cp-pagination { flex-wrap:wrap; gap:12px; }
+.cp-vat .cp-filters { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.cp-vat .cp-select-field input { min-height:44px; border:1px solid var(--cp-input-border); border-radius:8px; padding:8px 12px; background:var(--cp-surface); color:var(--cp-ink); }
+.cp-vat .numeric { text-align:end; font-variant-numeric:tabular-nums; }

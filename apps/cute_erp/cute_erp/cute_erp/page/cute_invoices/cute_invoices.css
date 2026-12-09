@@ -1,0 +1,6 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-invoices .cp-filters { grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+.cp-invoices .invoice-summary { display:grid; gap:16px; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); }
+.cp-invoices .invoice-summary article { padding:20px; }
+.cp-invoices .invoice-summary strong { display:block; margin-top:6px; font-size:22px; }
+.cp-invoices .cp-list-heading { flex-wrap:wrap; gap:12px; }

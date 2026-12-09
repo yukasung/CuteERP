@@ -1,0 +1,7 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-accounting .ac-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.cp-accounting .ac-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+.cp-accounting .cp-panel { padding:20px; min-width:0; }
+.cp-accounting .ac-value { display:block; margin-top:8px; font-size:22px; overflow-wrap:anywhere; }
+.cp-accounting .ac-row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--cp-border); overflow-wrap:anywhere; }
+.cp-accounting .ac-row strong { text-align:end; }

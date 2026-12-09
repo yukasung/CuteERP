@@ -1,0 +1,6 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-installments .installment-stats {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.cp-installments .installment-stats article {padding:20px;}
+.cp-installments .installment-stats strong {display:block;font-size:22px;margin-top:6px;overflow-wrap:anywhere;}
+.cp-installments .cp-list-heading {flex-wrap:wrap;gap:12px;}
+.cp-installments .cp-filters {grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));}
