@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-reports",
+  "page_name": "cute-reports",
+  "title": "รายงาน & วิเคราะห์",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"Accounts User"},{"role":"Accounts Manager"},{"role":"System Manager"}]
+}

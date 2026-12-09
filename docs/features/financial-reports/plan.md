@@ -1,0 +1,1 @@
+The custom Desk page calls the standard permission-checked query_report.run endpoint. Use the native Profit and Loss Statement, Balance Sheet and Cash Flow reports. Default to the current month to date. Reload the page and sidebar during DEV installation; normal site migration installs both. Restore the previous sidebar link to Financial Reports to roll back navigation.
