@@ -1,0 +1,5 @@
+@import url("/assets/cute_erp/css/procurement.css?v=5");
+.cp-hr .hr-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.cp-hr .hr-summary article {padding:20px}
+.cp-hr .hr-summary strong {display:block;margin-top:8px;font-size:24px}
+.cp-hr .cp-filters {grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}

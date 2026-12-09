@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "cute-payroll-runs",
+  "page_name": "cute-payroll-runs",
+  "title": "รอบเงินเดือน",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role":"HR User"},{"role":"HR Manager"},{"role":"System Manager"}]
+}

@@ -290,30 +290,37 @@
     },
     {
       "type": "Link",
+      "label": "ภาพรวม",
+      "link_type": "Page",
+      "link_to": "cute-hr",
+      "child": 1
+    },
+    {
+      "type": "Link",
       "label": "พนักงาน",
-      "link_type": "DocType",
-      "link_to": "Employee",
+      "link_type": "Page",
+      "link_to": "cute-employees",
       "child": 1
     },
     {
       "type": "Link",
-      "label": "โครงสร้างองค์กร",
-      "link_type": "DocType",
-      "link_to": "Department",
+      "label": "เวลา",
+      "link_type": "Page",
+      "link_to": "cute-attendance",
       "child": 1
     },
     {
       "type": "Link",
-      "label": "ตำแหน่งงาน",
-      "link_type": "DocType",
-      "link_to": "Designation",
+      "label": "เงินเดือนและสวัสดิการ",
+      "link_type": "Page",
+      "link_to": "cute-payroll-runs",
       "child": 1
     },
     {
       "type": "Link",
-      "label": "กลุ่มพนักงาน",
-      "link_type": "DocType",
-      "link_to": "Employee Group",
+      "label": "พัฒนาบุคลากร",
+      "link_type": "Page",
+      "link_to": "cute-people-development",
       "child": 1
     }
   ]
