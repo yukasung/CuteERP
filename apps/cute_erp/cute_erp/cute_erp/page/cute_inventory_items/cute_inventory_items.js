@@ -6,6 +6,7 @@
     image: "รูป",
     item_code: "รหัส",
     item_name: "ชื่อสินค้า",
+    balance: "คงเหลือรวม / ตามคลัง",
     is_stock_item: "ประเภท",
     tracking: "การติดตาม",
     item_group: "กลุ่ม",
@@ -48,8 +49,7 @@
         ? btn("receive", "รับสินค้าเข้า/เพิ่มสต็อก")
         : ""
     }${can("create") ? btn("create", "เพิ่มสินค้า", true) : ""}</div></header>
-      <nav class="cp-tabs" aria-label="งานคลังสินค้า"><a class="cp-text-button" href="/desk/cute-erp/cute-inventory">ภาพรวม</a><button aria-current="page" aria-selected="true">สินค้า</button><a class="cp-text-button" href="/desk/stock/query-report/Stock%20Balance">ระดับสต็อก</a><a class="cp-text-button" href="/desk/stock-entry">รับ-จ่าย-โอน</a><a class="cp-text-button" href="/desk/cute-erp/cute-inventory-returns">รับคืน</a><a class="cp-text-button" href="/desk/query-report/Stock%20Ledger">รายงานสต็อก</a></nav>
-      <details open class="cp-filter-card"><summary>ตัวกรอง</summary><div class="cp-filters"><div data-group></div><div data-brand></div><label><input type="checkbox" data-none> ไม่ระบุยี่ห้อ</label></div></details>
+      <details open class="cp-filter-card"><summary>ตัวกรอง</summary><div class="cp-filters"><div data-company></div><div data-group></div><div data-brand></div><label><input type="checkbox" data-none> ไม่ระบุยี่ห้อ</label></div></details>
       <section class="cp-list-card"><div class="cp-table-tools"><label class="cp-search">${frappe.utils.icon(
         "search",
         "sm"
@@ -88,8 +88,19 @@
       });
     const group = linkControl("group", "กลุ่มสินค้า", "Item Group", "ทุกกลุ่ม"),
       brand = linkControl("brand", "ยี่ห้อ", "Brand", "ทุกยี่ห้อ");
-    function cell(k, r) {
+    const company = linkControl("company", "บริษัทสำหรับยอดสต็อก", "Company", "เลือกบริษัท");
+    company.set_input(cute_erp.company_default() || "");
+    function cell(k, r, balances) {
       switch (k) {
+        case "balance": {
+          if (r.is_stock_item === 0) return "ไม่เก็บสต็อก";
+          const balance = balances?.[r.name];
+          if (!balance) return company.get_value() ? "ไม่แสดงยอดตามสิทธิ์" : "เลือกบริษัท";
+          const stores = balance.warehouses.map(w =>
+            `<div>${esc(w.name)} · ${esc(w.qty)}</div>`
+          ).join("");
+          return `<strong>${esc(balance.total)} ${esc(r.stock_uom || "")}</strong>${stores}`;
+        }
         case "image": {
           if (!r.image) return "—";
           let url;
@@ -156,6 +167,7 @@
         const { message: d } = await frappe.call({
           method: "cute_erp.api.inventory.get_items",
           args: {
+            company: company.get_value() || "",
             search: find("input[type=search]").val(),
             group: group.get_value() || "",
             brand: brand.get_value() || "",
@@ -172,7 +184,7 @@
           k === "tracking"
             ? d.fields.includes("has_batch_no") ||
               d.fields.includes("has_serial_no")
-            : d.fields.includes(k)
+            : k === "balance" || d.fields.includes(k)
         );
         const del = can("delete") && d.fields.includes("disabled");
         const headers = cols
@@ -205,7 +217,7 @@
                     }></td>`
                   : ""
               }${cols
-                .map((k) => `<td data-label="${columns[k]}">${cell(k, r)}</td>`)
+                .map((k) => `<td data-label="${columns[k]}">${cell(k, r, d.balances)}</td>`)
                 .join("")}<td><a href="${esc(
                 frappe.utils.get_form_link(dt, r.name)
               )}">เปิดรายการ</a></td></tr>`
@@ -300,7 +312,7 @@
         });
       })
       .on("click", "[data-receive]", () =>
-        frappe.new_doc("Stock Entry", { stock_entry_type: "Material Receipt" })
+        frappe.new_doc("Stock Entry", { stock_entry_type: "Material Receipt", company: company.get_value() || cute_erp.company_default() })
       );
     root.on("click", "[data-import]", () =>
       frappe.new_doc("Data Import", {

@@ -13,7 +13,7 @@ frappe.pages["cute-reports"].on_page_load = wrapper => {
   let selected = reports.keys().next().value, request = 0, initialized = false;
   const controls = {};
   for (const [key,label,type] of [["company","บริษัท","Link"],["period_start_date","ตั้งแต่วันที่","Date"],["period_end_date","ถึงวันที่","Date"]]) {
-    controls[key] = frappe.ui.form.make_control({parent:$("<div>").appendTo(root.find(".cp-filters")),render_input:true,
+    controls[key] = frappe.ui.form.make_control({parent:$("<div>").attr(key==="company"?{"data-company":""}:{}).appendTo(root.find(".cp-filters")),render_input:true,
       df:{fieldname:key,label:__(label),fieldtype:type,options:type==="Link"?"Company":undefined,onchange:()=>{if(initialized) load();}}});
   }
   function filters() {
@@ -58,7 +58,7 @@ frappe.pages["cute-reports"].on_page_load = wrapper => {
   root.find("[data-refresh]").on("click",load);
   root.find("[data-open]").on("click",()=>frappe.set_route("query-report",selected,filters()));
   const today=frappe.datetime.get_today();
-  Promise.all([controls.company.set_value(frappe.defaults.get_user_default("Company") || ""),
+  Promise.all([controls.company.set_value(cute_erp.company_default() || ""),
     controls.period_start_date.set_value(today.slice(0,7)+"-01"),controls.period_end_date.set_value(today)])
     .then(()=>{initialized=true;load();});
 };

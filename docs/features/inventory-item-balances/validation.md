@@ -1,0 +1,1 @@
+Passed authenticated cache-bypassing browser reload and search on DEV. DEMO-INV-BOX displayed 80 (Stores 60, Finished Goods 20), DEMO-INV-LABEL displayed 12 (Stores 0, Finished Goods 12). No document overflow at the nine required widths. Cross-site, multiple real companies, touch, and warehouse-restricted staff roles remain unverified.

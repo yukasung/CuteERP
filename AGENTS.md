@@ -64,6 +64,10 @@ current scope; documentation/governance work does not authorize feature changes.
 - Do not publish TailAdmin Pro source/assets without established redistribution
   rights. Preserve upstream licenses and attribution.
 
+- For UI work in every module, read and follow the
+  [input, form and component rules](docs/standards/ui-components.md). Update that
+  document when reusable component rules change.
+
 ## Reload and verify after UI edits
 
 - After each UI change, the agent must reload the affected browser page itself

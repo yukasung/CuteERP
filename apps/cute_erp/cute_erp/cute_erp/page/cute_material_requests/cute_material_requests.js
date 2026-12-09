@@ -71,7 +71,7 @@
       )
         .map(([key, label]) => `<option value="${key}">${label}</option>`)
         .join("")}</select></label>
-      <label>ตั้งแต่วันที่<input type="date" data-from></label><label>ถึงวันที่<input type="date" data-to></label></div><button data-clear class="cp-text-button" hidden>ล้างตัวกรอง</button></details>
+      <div data-date-field="from" data-date-label="ตั้งแต่วันที่"></div><div data-date-field="to" data-date-label="ถึงวันที่"></div></div><button data-clear class="cp-text-button" hidden>ล้างตัวกรอง</button></details>
       <section class="cp-list-card"><div class="cp-table-tools"><label class="cp-search">${icon(
         "search"
       )}<input type="search" aria-label="ค้นหาคำขอซื้อ" maxlength="140" placeholder="ค้นหาคำขอซื้อ..."></label>
@@ -94,6 +94,7 @@
       timer,
       sort = "modified",
       direction = "desc";
+    const dates = cute_erp.date_fields(root, firstPage);
     const company = frappe.ui.form.make_control({
       parent: find("[data-company]"),
       render_input: true,
@@ -105,7 +106,7 @@
         onchange: firstPage,
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     const notice = (msg) =>
       find("tbody").html(
         `<tr><td colspan="8" class="cp-panel-empty">${msg}</td></tr>`
@@ -166,11 +167,9 @@
       const request = ++serial,
         selected = company.get_value(),
         size = Number(find("[data-size]").val());
-      const from = find("[data-from]").val(),
-        to = find("[data-to]").val(),
+      const from = dates.from.get_value(),
+        to = dates.to.get_value(),
         status = find("[data-status]").val();
-      find("[data-from]").toggleClass("cp-empty-date", !from);
-      find("[data-to]").toggleClass("cp-empty-date", !to);
       find("[data-clear]").prop("hidden", !(from || to || status));
       find("[data-nav],[data-create],[data-import],[data-export]").prop(
         "disabled",
@@ -258,11 +257,13 @@
       .on("click", "[data-refresh]", load)
       .on(
         "change",
-        "[data-size],[data-from],[data-to],[data-status]",
+        "[data-size],[data-status]",
         firstPage
       );
     root.on("click", "[data-clear]", () => {
-      find("[data-from],[data-to],[data-status]").val("");
+      dates.from.set_input("");
+      dates.to.set_input("");
+      find("[data-status]").val("");
       firstPage();
     });
     root.on("input", "[type=search]", () => {

@@ -9,8 +9,6 @@
     `<div class="iv-row"><span>${esc(label)}</span><strong>${esc(
       value
     )}</strong></div>`;
-  const panel = (title, body) =>
-    `<section class="cp-panel"><h3>${title}</h3>${body}</section>`;
   page.on_page_load = (wrapper) => {
     const desk = frappe.ui.make_app_page({
       parent: wrapper,
@@ -21,18 +19,8 @@
       '<div class="cute-procurement cp-inventory"></div>'
     ).appendTo(desk.main);
     const find = (s) => root.find(s);
-    const links = [
-      ["สินค้า", "cute-erp/cute-inventory-items"],
-      ["ระดับสต็อก", "stock/query-report/Stock%20Balance"],
-      ["รับ-จ่าย-โอน", "stock-entry"],
-      ["รับคืน", "cute-erp/cute-inventory-returns"],
-      ["รายงานสต็อก", "query-report/Stock%20Ledger"],
-    ];
     root.html(`<header class="cp-intro"><div><h2>สินค้าและคลังสินค้า</h2></div><div class="cp-actions"><button data-refresh class="cp-button cp-secondary">รีเฟรช</button><button data-create class="cp-button cp-primary" hidden>บันทึกการเคลื่อนไหว</button></div></header>
-      <nav class="cp-tabs" aria-label="งานคลังสินค้า"><button aria-current="page" aria-selected="true">ภาพรวม</button>${links
-        .map(([t, u]) => `<a class="cp-text-button" href="/desk/${u}">${t}</a>`)
-        .join("")}</nav>
-      <section class="cp-filter-card"><div class="cp-range-heading"><span>ช่วงข้อมูล <strong data-period></strong></span><div class="cp-date-presets">${[
+      <section class="cp-filter-card"><div class="cp-range-heading"><span>ช่วงข้อมูล <strong data-period></strong> <small data-status role="status"></small></span><div class="cp-date-presets">${[
         [30, "30 วัน"],
         [90, "90 วัน"],
         [180, "6 เดือน"],
@@ -45,11 +33,12 @@
         )
         .join(
           ""
-        )}</div></div><div class="iv-dates"><div data-company></div><label data-custom hidden>ตั้งแต่วันที่<input type="date" data-start></label><label data-custom hidden>ถึงวันที่<input type="date" data-end></label></div></section><div data-content aria-live="polite"></div>`);
+        )}</div></div><div class="iv-dates"><div data-company></div><div data-custom hidden data-date-field="start" data-date-label="ตั้งแต่วันที่"></div><div data-custom hidden data-date-field="end" data-date-label="ถึงวันที่"></div></div></section><div data-content><div class="iv-stats"></div><div class="iv-panels"></div></div>`);
     let serial = 0;
     const today = frappe.datetime.get_today();
-    find("[data-end]").val(today);
-    find("[data-start]").val(frappe.datetime.add_days(today, -179));
+    const dates = cute_erp.date_fields(root, load);
+    dates.end.set_input(today);
+    dates.start.set_input(frappe.datetime.add_days(today, -179));
     const company = frappe.ui.form.make_control({
       parent: find("[data-company]"),
       render_input: true,
@@ -61,11 +50,28 @@
         onchange: load,
       },
     });
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     find("[data-create]").prop(
       "hidden",
       !frappe.boot.user.can_create.includes("Stock Entry")
     );
+    let displayedCompany;
+    const sections = new Map();
+    function updateSection(title, value, metric = false) {
+      let section = sections.get(title);
+      if (!section) {
+        const card = $(metric ? "<article>" : "<section>").addClass("cp-panel");
+        card.append(metric ? document.createTextNode(title) : $("<h3>").text(title));
+        section = { body: $(metric ? "<strong>" : "<div>").appendTo(card) };
+        sections.set(title, section);
+        card.appendTo(find(metric ? ".iv-stats" : ".iv-panels"));
+      }
+      if (section.value !== value) {
+        if (metric) section.body.text(value);
+        else section.body.html(value);
+        section.value = value;
+      }
+    }
     function render(d) {
       const stock = d.stock || {},
         money = (v) => (v == null ? "—" : format_currency(v, d.currency));
@@ -102,12 +108,8 @@
         ["คลังที่มีสต็อก", num(stock.warehouses)],
         ...risk.map(([t, v]) => [t, num(v)]),
       ];
-      find("[data-content]").html(`<div class="iv-stats">${cards
-        .map(
-          ([t, v]) =>
-            `<article class="cp-panel">${t}<strong>${esc(v)}</strong></article>`
-        )
-        .join("")}</div><div class="iv-panels">${panel(
+      cards.forEach(([title, value]) => updateSection(title, value, true));
+      updateSection(
         "แนวโน้มการเคลื่อนไหวสต็อก",
         bars(
           d.trend,
@@ -116,9 +118,9 @@
           num,
           "ยังไม่มีข้อมูลการเคลื่อนไหว"
         )
-      )}
-      ${panel("สุขภาพสต็อก", risk.map(([t, v]) => row(t, num(v))).join(""))}
-      ${panel(
+      );
+      updateSection("สุขภาพสต็อก", risk.map(([t, v]) => row(t, num(v))).join(""));
+      updateSection(
         "มูลค่าสต็อกตามคลัง",
         bars(
           d.values,
@@ -127,8 +129,8 @@
           money,
           "ยังไม่มีมูลค่าสต็อกตามคลัง"
         )
-      )}
-      ${panel(
+      );
+      updateSection(
         "รายการที่ต้องเติมสต็อก",
         list(
           d.replenish,
@@ -139,13 +141,13 @@
             ),
           "ไม่มีรายการที่จำนวนคาดการณ์ต่ำกว่าหรือเท่ากับศูนย์"
         )
-      )}
-      ${panel(
+      );
+      updateSection(
         "สิ่งที่ต้องติดตาม",
         row("สต็อกติดลบ", num(stock.negative)) +
           '<a class="cp-text-button" href="/desk/stock-reconciliation">เปิดตรวจนับและปรับสต็อก</a>'
-      )}
-      ${panel(
+      );
+      updateSection(
         "การเคลื่อนไหวล่าสุด",
         list(
           d.recent,
@@ -158,49 +160,53 @@
             ),
           "ยังไม่มีรายการเคลื่อนไหวในช่วงนี้"
         )
-      )}</div>`);
+      );
     }
     async function load() {
       const id = ++serial,
-        from = find("[data-start]").val(),
-        to = find("[data-end]").val(),
+        from = dates.start.get_value(),
+        to = dates.end.get_value(),
         selected = company.get_value();
-      find("[data-period]").text(
-        from && to
-          ? frappe.datetime.str_to_user(from) +
-              " – " +
-              frappe.datetime.str_to_user(to)
-          : ""
-      );
+      const status = find("[data-status]");
+      if (selected !== displayedCompany) {
+        find("[data-content]").hide();
+        find("[data-period]").empty();
+      }
       if (!selected || !from || !to || from > to) {
-        find("[data-content]").text("กรุณาเลือกบริษัทและช่วงวันที่ที่ถูกต้อง");
+        status.text(!selected ? "กรุณาเลือกบริษัท" : "กรุณาเลือกช่วงวันที่ให้ถูกต้อง");
         return;
       }
-      find("[data-content]").text("กำลังโหลดข้อมูลคลังสินค้า…");
+      status.text("กำลังอัปเดต…");
       try {
         const { message } = await frappe.call({
           method: "cute_erp.api.inventory.get_inventory",
           args: { company: selected, from_date: from, to_date: to },
         });
-        if (id === serial) render(message);
+        if (id !== serial) return;
+        render(message);
+        displayedCompany = selected;
+        find("[data-content]").show();
+        find("[data-period]").text(
+          frappe.datetime.str_to_user(from) + " – " + frappe.datetime.str_to_user(to)
+        );
+        status.empty();
       } catch {
         if (id === serial)
-          find("[data-content]").text(
+          status.text(
             "โหลดข้อมูลคลังสินค้าไม่สำเร็จ กรุณากดรีเฟรช"
           );
       }
     }
     root
-      .on("click", "[data-refresh]", load)
-      .on("change", "[data-start],[data-end]", load);
+      .on("click", "[data-refresh]", load);
     root.on("click", "[data-days]", function () {
       const n = Number(this.dataset.days);
       find("[data-days]").attr("aria-pressed", "false");
       $(this).attr("aria-pressed", "true");
       find("[data-custom]").prop("hidden", !!n);
       if (n) {
-        find("[data-start]").val(frappe.datetime.add_days(today, 1 - n));
-        find("[data-end]").val(today);
+        dates.start.set_input(frappe.datetime.add_days(today, 1 - n));
+        dates.end.set_input(today);
         load();
       }
     });

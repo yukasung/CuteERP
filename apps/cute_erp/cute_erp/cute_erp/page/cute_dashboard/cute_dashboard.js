@@ -44,7 +44,7 @@ frappe.pages["cute-dashboard"].on_page_load = wrapper => {
   }
   root.find("[data-refresh]").on("click",load);root.find("select").on("change",load);
   wrapper.refresh_dashboard=load;
-  const initial=frappe.defaults.get_user_default("Company");
+  const initial=cute_erp.company_default();
   if(initial)company.set_value(initial);else load();
 };
 frappe.pages["cute-dashboard"].on_page_show=wrapper=>wrapper.refresh_dashboard?.();

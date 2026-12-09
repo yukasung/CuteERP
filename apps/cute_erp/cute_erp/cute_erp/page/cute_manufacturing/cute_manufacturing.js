@@ -68,7 +68,7 @@ frappe.pages["cute-manufacturing"].on_page_load = (wrapper) => {
     $(this).attr("aria-pressed","true");
     load();
   }).on("click","[data-refresh]",load);
-  const initial = frappe.defaults.get_user_default("Company");
+  const initial = cute_erp.company_default();
   if (initial) company.set_value(initial);
   else load();
 };

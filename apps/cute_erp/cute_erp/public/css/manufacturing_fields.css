@@ -29,10 +29,5 @@ body:is(
     &[aria-invalid="true"] { border-color: var(--red-500); }
   }
   & .has-error .form-control { outline: 1px solid var(--red-500); }
-  & :is(.page-form, .form-layout) .frappe-control:not(.grid-row .frappe-control)[data-fieldtype="Date"] input.form-control {
-    padding-inline-end: 40px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='1.7'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
-    background-position: right 12px center;
-    background-repeat: no-repeat;
-  }
+
 }

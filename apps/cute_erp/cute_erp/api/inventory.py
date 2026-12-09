@@ -50,8 +50,26 @@ def get_inventory(company, from_date, to_date):
     return result
 
 
+def item_balances(company, codes):
+    if not frappe.get_list("Company", filters={"name": company}, pluck="name", page_length=1):
+        frappe.throw(frappe._("Not permitted"), frappe.PermissionError)
+    warehouses = visible("Warehouse", [], {"company": company, "is_group": 0})
+    bins = visible("Bin", ["warehouse", "item_code", "actual_qty"], {"item_code": ["in", codes]})
+    if warehouses is None or bins is None:
+        return None
+    result = {code: {"total": 0, "warehouses": []} for code in codes}
+    allowed = frappe.qb.from_(warehouses).select(warehouses.name)
+    query = (frappe.qb.from_(bins).select(bins.item_code, bins.warehouse, bins.actual_qty)
+             .where(bins.warehouse.isin(allowed)).orderby(bins.warehouse))
+    for row in query.run(as_dict=True):
+        balance = result[row.item_code]
+        balance["total"] += row.actual_qty
+        balance["warehouses"].append({"name": row.warehouse, "qty": row.actual_qty})
+    return result
+
+
 @frappe.whitelist()
-def get_items(search="", group="", brand="", no_brand=0, sort="item_code", direction="asc", page=1, size=20):
+def get_items(search="", group="", brand="", no_brand=0, sort="item_code", direction="asc", page=1, size=20, company=""):
     from frappe.utils import cint
 
     frappe.has_permission("Item", "read", throw=True)
@@ -79,7 +97,8 @@ def get_items(search="", group="", brand="", no_brand=0, sort="item_code", direc
     page = min(pages, max(1, cint(page)))
     rows = frappe.get_list("Item", fields=fields, start=(page-1)*size, page_length=size,
                            order_by=f"{sort} {direction}, name asc", **args)
-    return dict(rows=rows, total=total, page=page, pages=pages, fields=fields)
+    balances = item_balances(company, [r.name for r in rows]) if company and rows else None
+    return dict(rows=rows, total=total, page=page, pages=pages, fields=fields, balances=balances)
 
 
 @frappe.whitelist()

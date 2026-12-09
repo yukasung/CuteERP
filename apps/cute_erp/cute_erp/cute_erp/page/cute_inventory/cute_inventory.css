@@ -41,13 +41,7 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-.cp-inventory .iv-dates input[type="date"] {
-  display: block;
-  height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-}
+
 .cp-inventory [hidden] {
   display: none !important;
 }

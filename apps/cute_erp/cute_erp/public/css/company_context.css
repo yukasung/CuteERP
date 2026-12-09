@@ -1,0 +1,6 @@
+.cute-single-company .cute-procurement :is([data-company], [data-field="company"]),
+.cute-single-company .cute-procurement .cp-filters:has(> [data-company]):not(:has(> :not([data-company], [hidden]))),
+.cute-single-company .cute-procurement .cp-filter-card:has(> .cp-filters:only-child > [data-company]):not(:has(> .cp-filters > :not([data-company], [hidden]))),
+.cute-single-company .cute-resolved-company {
+  display: none;
+}

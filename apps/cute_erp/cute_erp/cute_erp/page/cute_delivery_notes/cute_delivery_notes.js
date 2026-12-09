@@ -56,7 +56,7 @@
    <section class="cp-filter-card"><div class="cp-range-heading"><div><h3>ใบส่งของ</h3><p>จัดการและติดตามใบส่งของของลูกค้า</p></div>${button(
      "refresh",
      "รีเฟรช"
-   )}</div><div class="cp-filters"><div data-company></div><div data-customer></div><label>ตั้งแต่วันที่<input type="date" data-from></label><label>ถึงวันที่<input type="date" data-to></label></div><button data-clear class="cp-text-button" hidden>ล้างตัวกรอง</button></section>
+   )}</div><div class="cp-filters"><div data-company></div><div data-customer></div><div data-date-field="from" data-date-label="ตั้งแต่วันที่"></div><div data-date-field="to" data-date-label="ถึงวันที่"></div></div><button data-clear class="cp-text-button" hidden>ล้างตัวกรอง</button></section>
    <section class="cp-list-card"><div class="cp-table-tools"><label class="cp-search">${frappe.utils.icon(
      "search",
      "sm"
@@ -94,16 +94,17 @@
           onchange: first,
         },
       });
+    const dates = cute_erp.date_fields(root, first);
     const company = control("company", "บริษัท", "Company"),
       customer = control("customer", "ลูกค้า", "Customer");
-    company.set_input(frappe.defaults.get_user_default("Company") || "");
+    company.set_input(cute_erp.company_default() || "");
     async function load() {
       clearTimeout(timer);
       const id = ++serial,
         selected = company.get_value(),
         size = Number(find("[data-size]").val()),
-        from = find("[data-from]").val(),
-        to = find("[data-to]").val(),
+        from = dates.from.get_value(),
+        to = dates.to.get_value(),
         status = find("[data-status]").val(),
         search = find("[type=search]").val();
       const filtered = !!(
@@ -113,8 +114,6 @@
         search ||
         customer.get_value()
       );
-      find("[data-from]").toggleClass("has-date", !!from);
-      find("[data-to]").toggleClass("has-date", !!to);
       find("[data-clear]").prop("hidden", !filtered);
       find("[data-create]").prop("disabled", !selected);
       find("[data-prev],[data-next]").prop("disabled", true);
@@ -277,11 +276,13 @@
       );
     });
     root
-      .on("change", "[data-size],[data-status],[data-from],[data-to]", first)
+      .on("change", "[data-size],[data-status]", first)
       .on("click", "[data-refresh]", load);
     root.on("click", "[data-clear]", () => {
       customer.set_input("");
-      find("[data-from],[data-to],[data-status],[type=search]").val("");
+      dates.from.set_input("");
+      dates.to.set_input("");
+      find("[data-status],[type=search]").val("");
       first();
     });
     root.on("click", "[data-sort]", function () {

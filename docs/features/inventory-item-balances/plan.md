@@ -1,0 +1,1 @@
+Use the existing paginated Item query. Read Bin.actual_qty for that page through the permission-filtered Bin and Warehouse queries. Totals use only visible warehouse balances. No ledger writes or schema changes. Deploy through the existing custom app release process; restore the prior page and API to roll back.

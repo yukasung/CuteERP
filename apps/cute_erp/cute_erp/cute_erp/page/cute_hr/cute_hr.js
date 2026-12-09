@@ -36,6 +36,6 @@ frappe.pages["cute-hr"].on_page_load = wrapper => {
   root.find("select").on("change",load);
   root.find("[data-refresh]").on("click",load);
   root.find("[data-employees]").on("click",()=>location.assign("/desk/cute-erp/cute-employees?"+new URLSearchParams({company:company.get_value()})));
-  const initial=frappe.defaults.get_user_default("Company");
+  const initial=cute_erp.company_default();
   if(initial)company.set_value(initial);else load();
 };

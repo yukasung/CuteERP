@@ -80,7 +80,7 @@
     find("[data-prev]").on("click",() => { offset -= 20; load(); });
     find("[data-next]").on("click",() => { offset += 20; load(); });
     wrapper.refresh_orders = load;
-    const initial = frappe.defaults.get_user_default("Company");
+    const initial = cute_erp.company_default();
     if (initial) company.set_value(initial);
     else load();
   };

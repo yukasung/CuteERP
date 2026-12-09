@@ -66,7 +66,7 @@
     find("input[type=search]").on("input",()=>{++revision;clearTimeout(timer);timer=setTimeout(reset,220);});
     find("[data-prev]").on("click",()=>{offset-=20;load();}); find("[data-next]").on("click",()=>{offset+=20;load();});
     wrapper.refresh_invoices=load;
-    const initial=frappe.defaults.get_user_default("Company"); if (initial) company.set_value(initial); else load();
+    const initial=cute_erp.company_default(); if (initial) company.set_value(initial); else load();
   };
   page.on_page_show=wrapper=>wrapper.refresh_invoices?.();
 })();

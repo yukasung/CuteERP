@@ -44,7 +44,7 @@ frappe.pages["cute-attendance"].on_page_load = wrapper => {
   root.find("[data-next]").on("click",()=>{offset+=20;load();});
   root.find("[data-refresh]").on("click",load);
   wrapper.refresh_attendance=load;
-  const initial=frappe.defaults.get_user_default("Company");
+  const initial=cute_erp.company_default();
   if(initial)company.set_value(initial);else load();
 };
 frappe.pages["cute-attendance"].on_page_show=wrapper=>wrapper.refresh_attendance?.();
