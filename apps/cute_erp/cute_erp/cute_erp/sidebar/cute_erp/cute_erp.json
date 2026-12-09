@@ -241,71 +241,36 @@
     {
       "type": "Link",
       "label": "ภาพรวม",
-      "link_type": "Workspace",
-      "link_to": "Accounting",
+      "link_type": "Page",
+      "link_to": "cute-accounting",
       "child": 1
     },
     {
       "type": "Link",
       "label": "รับ-จ่ายเงิน",
-      "link_type": "DocType",
-      "link_to": "Payment Entry",
+      "link_type": "Page",
+      "link_to": "cute-invoices",
       "child": 1
     },
     {
       "type": "Link",
       "label": "ผ่อนชำระ",
-      "link_type": "DocType",
-      "link_to": "Payment Terms Template",
+      "link_type": "Page",
+      "link_to": "cute-installments",
       "child": 1
     },
     {
       "type": "Link",
       "label": "บัญชี",
-      "link_type": "DocType",
-      "link_to": "Journal Entry",
+      "link_type": "Page",
+      "link_to": "cute-journals",
       "child": 1
     },
     {
       "type": "Link",
       "label": "ภาษี",
-      "link_type": "DocType",
-      "link_to": "Tax Withholding Category",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "กระทบยอดธนาคาร",
-      "link_type": "DocType",
-      "link_to": "Bank Reconciliation Tool",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "พร้อมปิดงวดบัญชี",
-      "link_type": "DocType",
-      "link_to": "Period Closing Voucher",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ธนาคาร",
-      "link_type": "DocType",
-      "link_to": "Bank",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ภาพรวมทรัพย์สิน",
-      "link_type": "Workspace",
-      "link_to": "Assets",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ซ่อมบำรุงทรัพย์สิน",
-      "link_type": "DocType",
-      "link_to": "Asset Maintenance",
+      "link_type": "Page",
+      "link_to": "cute-vat-invoices",
       "child": 1
     },
     {

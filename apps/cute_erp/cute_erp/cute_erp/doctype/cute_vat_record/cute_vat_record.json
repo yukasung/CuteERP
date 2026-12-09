@@ -1,0 +1,148 @@
+{
+  "doctype": "DocType",
+  "name": "Cute VAT Record",
+  "module": "Cute ERP",
+  "autoname": "format:VAT-{YYYY}-{#####}",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "field_order": [
+    "company",
+    "kind",
+    "purchase_invoice",
+    "sales_invoice",
+    "party",
+    "invoice_number",
+    "invoice_date",
+    "months_delayed",
+    "period_start",
+    "currency",
+    "tax_base",
+    "tax_amount",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "บริษัท",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "kind",
+      "fieldtype": "Select",
+      "label": "ประเภท",
+      "options": "Purchase\nSales",
+      "default": "Purchase",
+      "reqd": 1
+    },
+    {
+      "fieldname": "purchase_invoice",
+      "fieldtype": "Link",
+      "label": "ใบแจ้งหนี้ซื้อต้นทาง",
+      "options": "Purchase Invoice",
+      "depends_on": "eval:doc.kind==\"Purchase\"",
+      "mandatory_depends_on": "eval:doc.kind==\"Purchase\""
+    },
+    {
+      "fieldname": "sales_invoice",
+      "fieldtype": "Link",
+      "label": "ใบแจ้งหนี้ขายต้นทาง",
+      "options": "Sales Invoice",
+      "depends_on": "eval:doc.kind==\"Sales\"",
+      "mandatory_depends_on": "eval:doc.kind==\"Sales\""
+    },
+    {
+      "fieldname": "party",
+      "fieldtype": "Data",
+      "label": "คู่ค้า",
+      "read_only": 1
+    },
+    {
+      "fieldname": "invoice_number",
+      "fieldtype": "Data",
+      "label": "เลขที่ใบกำกับภาษี",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "invoice_date",
+      "fieldtype": "Date",
+      "label": "วันที่ใบกำกับภาษี",
+      "reqd": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "months_delayed",
+      "fieldtype": "Select",
+      "label": "ความล่าช้า (เดือน)",
+      "options": "0\n1\n2\n3\n4\n5\n6",
+      "default": "0",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_start",
+      "fieldtype": "Date",
+      "label": "เดือนรายงาน",
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "สกุลเงินบริษัท",
+      "options": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "tax_base",
+      "fieldtype": "Currency",
+      "label": "ฐานภาษี",
+      "options": "currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tax_amount",
+      "fieldtype": "Currency",
+      "label": "ภาษีมูลค่าเพิ่ม",
+      "options": "currency"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "แก้ไขจาก",
+      "options": "Cute VAT Record",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 0,
+      "amend": 0
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    }
+  ],
+  "engine": "InnoDB"
+}

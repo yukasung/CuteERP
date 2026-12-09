@@ -1,0 +1,20 @@
+{
+  "doctype": "Page",
+  "name": "cute-vat-invoices",
+  "page_name": "cute-vat-invoices",
+  "title": "ภาษีซื้อและภาษีขาย",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Accounts User"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

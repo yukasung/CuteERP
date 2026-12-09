@@ -1,0 +1,20 @@
+{
+  "doctype": "Page",
+  "name": "cute-installments",
+  "page_name": "cute-installments",
+  "title": "ผ่อนชำระ",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Accounts User"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}
