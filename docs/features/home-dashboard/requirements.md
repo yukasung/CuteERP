@@ -1,0 +1,1 @@
+Use the application tile and Home sidebar link for a Thai business overview. Show company-scoped net sales, net purchase orders, overdue invoice counts and links to accessible workspaces. Period filtering applies to flows. Outstanding invoice counts reflect current balances.

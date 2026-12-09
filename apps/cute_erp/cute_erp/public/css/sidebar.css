@@ -128,3 +128,8 @@ body:has([data-title="Cute ERP"]) .cute-menu-toggle {
   .body-sidebar-container.cute-compact:not(:hover):not(:focus-within) [data-title="Cute ERP"] .item-anchor { justify-content: center; }
   .body-sidebar-container:has([data-title="Cute ERP"]) .sidebar-collapse-arrow { visibility: hidden; }
 }
+
+.body-sidebar:is([data-title="Cute ERP"], :has([data-title="Cute ERP"])) > .standard-items-band > :not(.navbar-modal-search-mobile),
+.body-sidebar:is([data-title="Cute ERP"], :has([data-title="Cute ERP"])) > .standard-items-band:not(:has(> .navbar-modal-search-mobile)) {
+  display: none;
+}
