@@ -215,69 +215,20 @@
       "child": 1
     },
     {
-      "type": "Section Break",
+      "type": "Link",
       "label": "โครงการและต้นทุน",
       "icon": "briefcase",
-      "collapsible": 1,
-      "indent": 1,
-      "keep_closed": 1
+      "link_type": "Page",
+      "link_to": "cute-projects",
+      "child": 0
     },
     {
       "type": "Link",
-      "label": "ภาพรวมโครงการ",
-      "link_type": "Workspace",
-      "link_to": "Projects",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "โครงการ",
-      "link_type": "DocType",
-      "link_to": "Project",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "งาน",
-      "link_type": "DocType",
-      "link_to": "Task",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ต้นทุนโครงการ",
-      "link_type": "Report",
-      "link_to": "Project Summary",
-      "child": 1
-    },
-    {
-      "type": "Section Break",
       "label": "บริการลูกค้าของบริษัท",
       "icon": "headphones",
-      "collapsible": 1,
-      "indent": 1,
-      "keep_closed": 1
-    },
-    {
-      "type": "Link",
-      "label": "ภาพรวมบริการลูกค้า",
-      "link_type": "Workspace",
-      "link_to": "Support",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "คำร้องบริการ",
-      "link_type": "DocType",
-      "link_to": "Issue",
-      "child": 1
-    },
-    {
-      "type": "Link",
-      "label": "ข้อตกลงระดับบริการ",
-      "link_type": "DocType",
-      "link_to": "Service Level Agreement",
-      "child": 1
+      "link_type": "Page",
+      "link_to": "cute-service",
+      "child": 0
     },
     {
       "type": "Section Break",

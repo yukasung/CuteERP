@@ -1,0 +1,26 @@
+{
+  "doctype": "Page",
+  "name": "cute-service",
+  "page_name": "cute-service",
+  "title": "บริการลูกค้าของบริษัท",
+  "module": "Cute ERP",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Support Team"
+    },
+    {
+      "role": "Maintenance User"
+    },
+    {
+      "role": "Maintenance Manager"
+    },
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Desk User"
+    }
+  ]
+}
